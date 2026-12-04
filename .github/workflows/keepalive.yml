@@ -1,0 +1,19 @@
+# 무료 Supabase는 일주일 동안 조용하면 잠들어요. 사흘마다 통계를 한 번 불러서 깨워둬요.
+name: keep stats awake
+on:
+  schedule:
+    - cron: "17 3 */3 * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: ping
+        run: |
+          URL=$(grep -o "const STATS={url:'[^']*'" index.html | sed "s/.*url:'//;s/'$//")
+          KEY=$(grep -o "const STATS={url:'[^']*',key:'[^']*'" index.html | sed "s/.*key:'//;s/'$//")
+          if [ -z "$URL" ] || [ -z "$KEY" ]; then echo "stats backend not connected yet"; exit 0; fi
+          curl -fsS -X POST "${URL%/}/rest/v1/rpc/love_stats" -H "apikey: $KEY" -H "Content-Type: application/json" -d '{}' -o /dev/null && echo ok

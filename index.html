@@ -460,7 +460,7 @@ const balance=r=>(r.I*r.P+r.P*r.C+r.C*r.I)/(T*T/3);
 const lovemap=(myPred,theirAns)=>myPred.filter((x,i)=>x===theirAns[i]).length;
 
 function render(){const V={intro,play,done,result};if(!V[S.view])S.view=S.partner?'result':'intro';save();V[S.view]();window.scrollTo(0,0)}
-$('#home').onclick=()=>{S.view='intro';render()};
+$('#home').onclick=()=>{if(location.hash)history.replaceState(null,'',location.pathname+location.search);S.view='intro';render()};
 
 /* ---------- 법정 문 ---------- */
 let doorsShown=false;
@@ -496,7 +496,7 @@ function intro(){
    <div class="row" style="justify-content:space-between"><span class="hand" style="color:var(--soft);font-size:17px">유리한 답도 불리한 답도 없어요</span><span class="row"><button class="btn">소장 접수하기</button>${S.a.length===N?'<button type="button" class="btn ghost" id="back">내 판결 보기</button>':''}</span></div>
   </form>
  </div>
- <p class="note" style="margin-top:12px;text-align:center">모든 선택지는 같은 무게(3점)의 증거예요.</p></div>`;
+ <p class="note" style="margin-top:12px;text-align:center">모든 선택지는 같은 무게(3점)의 증거예요.<br>판결이 나오면 이름은 빼고 답과 결과만 익명 통계로 모여요.</p></div>`;
  app.querySelectorAll('#accs button').forEach(b=>b.onclick=()=>{S.me=$('#me').value;S.you=$('#you').value;S.acc=+b.dataset.x;app.querySelectorAll('#accs button').forEach(x=>x.classList.toggle('sel',x===b));save()});
  $('#f').onsubmit=e=>{e.preventDefault();const me=$('#me').value.trim().replace(/[:：]/g,''),you=$('#you').value.trim().replace(/[:：]/g,'');if(!me||!you)return;Object.assign(S,{view:'play',me,you,i:0,step:0,a:[],p:[]});render()};
  const b=$('#back');if(b)b.onclick=()=>{S.view=S.partner?'result':'done';render()};
@@ -646,6 +646,75 @@ const ANS=(q,k)=>`<div class="ans"><i>${'가나다라'[k]}</i><span>${esc(q.o[k]
 function side(q,P,O,cls,mine,guess){const hit=mine===guess;
  return `<div class="side ${cls}"><div class="who">${esc(P.name)}의 답</div>${ANS(q,mine)}
  <div class="guess ${hit?'hit':'miss'}"><div class="gl">${esc(O.name)}의 예상 <b>${hit?'✓ 맞힘':'✗ 빗나감'}</b></div>${hit?'':ANS(q,guess)}</div></div>`}
+/* ---------- 익명 통계 (이름은 보내지 않아요) ---------- */
+const STATS={url:'',key:''};
+const QV=(()=>{const s=Q.map(q=>q.s+'|'+q.o.map(o=>o[0]).join('|')).join('#');let h=7;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h.toString(36)})();
+const statsOn=()=>!!(STATS.url&&STATS.key);
+const statsHead=()=>{const h={apikey:STATS.key,'Content-Type':'application/json'};if(/^eyJ/.test(STATS.key))h.Authorization='Bearer '+STATS.key;return h};
+function sendStats(A,B,o){
+ if(!statsOn())return;
+ const id=QV+'-'+[A.a,A.p,B.a,B.p].map(x=>x.join('')).join('');
+ const sent=ls.get('love-sent')||[];if(sent.includes(id))return;
+ const r1=v=>Math.round(v*10)/10;
+ const body={id,qv:QV,a1:A.a,p1:A.p,a2:B.a,p2:B.p,t1:o.kA,t2:o.kB,st1:topStyle(A.a),st2:topStyle(B.a),lm1:o.cA,lm2:o.cB,s1:r1(o.sA),s2:r1(o.sB)};
+ try{fetch(STATS.url.replace(/\/+$/,'')+'/rest/v1/results',{method:'POST',headers:{...statsHead(),Prefer:'return=minimal'},body:JSON.stringify(body),keepalive:true})
+  .then(r=>{if(r.ok||r.status===409){sent.push(id);ls.set('love-sent',sent.slice(-30))}}).catch(()=>{})}catch(e){}
+}
+async function loadStats(){const r=await fetch(STATS.url.replace(/\/+$/,'')+'/rest/v1/rpc/love_stats',{method:'POST',headers:statsHead(),body:'{}'});if(!r.ok)throw new Error(r.status);return r.json()}
+
+/* ---------- 통계실 (주소 끝에 #stats) ---------- */
+const bar=(p,c='var(--a)')=>`<span style="display:block;height:8px;border-radius:4px;background:var(--hair);overflow:hidden;margin-top:3px"><span style="display:block;height:100%;width:${Math.max(0,Math.min(100,p)).toFixed(1)}%;background:${c}"></span></span>`;
+const pc=(n,d)=>d?n/d*100:0;
+const f1=p=>p.toFixed(p<10?1:0)+'%';
+async function statsView(){
+ app.innerHTML=`<div class="col"><div class="doc">${formHead('사랑 법정 통계실','열람 전용')}<p class="muted">${statsOn()?'통계를 불러오는 중이에요...':'아직 통계 저장소가 연결되지 않았어요.'}</p></div></div>`;
+ window.scrollTo(0,0);
+ if(!statsOn())return;
+ let D;try{D=await loadStats()}catch(e){app.querySelector('.doc p').textContent='통계를 불러오지 못했어요. 잠시 뒤 다시 열어주세요.';return}
+ rarity('I','I');
+ const tot=D.total||0,ppl=tot*2,ty=D.types||{},pr=D.pairs||{};
+ const dt=s=>{if(!s)return '-';const d=new Date(s);return `${d.getFullYear()}. ${d.getMonth()+1}. ${d.getDate()}.`};
+ const sec=(n,t,b)=>`<section><div class="sh"><span class="n">${n}</span><h2>${t}</h2></div><div class="doc">${b}</div></section>`;
+ const tk=Object.keys(TYPES).sort((x,y)=>(ty[y]||0)-(ty[x]||0));
+ const types=tk.map(k=>`<div style="margin:0 0 10px"><b style="font-family:Jua;font-weight:400">${TYPES[k].ch}</b> <span class="muted">${TYPES[k].n}</span><span style="float:right">${f1(pc(ty[k]||0,ppl))} <span class="note">(${ty[k]||0}명 · 모의 ${f1(RARE[k]*100)})</span></span>${bar(pc(ty[k]||0,ppl))}</div>`).join('');
+ const pk=Object.keys(pr).sort((x,y)=>pr[y]-pr[x]);
+ const nm=k=>k.split('+').map(x=>TYPES[x]?TYPES[x].ch:x).join(' + ');
+ const pairs=pk.length?`<ol style="margin:0;padding-left:20px">${pk.slice(0,10).map(k=>`<li style="margin:0 0 6px">${nm(k)} <span style="float:right">${f1(pc(pr[k],tot))} <span class="note">(${pr[k]}쌍)</span></span></li>`).join('')}</ol>${pk.length>10?`<p class="note">그 밖에 ${pk.length-10}가지 조합</p>`:''}`:'<p class="muted">아직 없어요.</p>';
+ const lm=D.lovemap||{},lmMax=Math.max(1,...Object.values(lm));
+ const lmAvg=ppl?Object.entries(lm).reduce((s,[k,n])=>s+k*n,0)/ppl:0;
+ const lmB=Array.from({length:N+1},(_,k)=>`<div style="display:grid;grid-template-columns:3.2em 1fr 4.5em;gap:8px;align-items:center;font-size:14px"><span>${k}개</span>${bar(pc(lm[k]||0,lmMax),'var(--b)')}<span class="note" style="text-align:right">${lm[k]||0}명</span></div>`).join('');
+ const scs=D.scores||{},scMax=Math.max(1,...Object.values(scs));
+ const scB=Array.from({length:10},(_,i)=>i*10).map(b=>`<div style="display:grid;grid-template-columns:3.2em 1fr 4.5em;gap:8px;align-items:center;font-size:14px"><span>${b}점대</span>${bar(pc(scs[b]||0,scMax))}<span class="note" style="text-align:right">${scs[b]||0}명</span></div>`).join('');
+ const sty=D.styles||{};
+ const styB=Object.keys(STY).sort((x,y)=>(sty[y]||0)-(sty[x]||0)).map(k=>`<div style="margin:0 0 8px">${STY[k].n} <span class="muted">${STY[k].k}</span><span style="float:right">${f1(pc(sty[k]||0,ppl))}</span>${bar(pc(sty[k]||0,ppl),'var(--brass)')}</div>`).join('');
+ const ans=(D.answers||[]).filter(x=>x.qv===QV),prd=(D.predict||[]).filter(x=>x.qv===QV),sm=(D.same||[]).filter(x=>x.qv===QV);
+ const old=(D.answers||[]).some(x=>x.qv!==QV);
+ const qs=Q.map((q,i)=>{const c=[0,1,2,3].map(o=>(ans.find(x=>x.q===i&&x.o===o)||{}).n||0),n=c.reduce((s,x)=>s+x,0);
+  const p=prd.find(x=>x.q===i)||{n:0,hit:0},s=sm.find(x=>x.q===i)||{n:0,hit:0};const top=Math.max(...c);
+  const flag=n>=20&&top/n>=.7?'<span class="tag">한쪽 쏠림</span>':'';
+  return `<li style="margin:0 0 18px"><div class="q" style="font-weight:700">${esc(q.s)} ${flag}</div>
+   ${q.o.map((o,k)=>`<div style="font-size:14px;margin-top:6px">${'가나다라'[k]}. ${esc(o[0])}<span style="float:right">${f1(pc(c[k],n))}</span>${bar(pc(c[k],n))}</div>`).join('')}
+   <p class="note" style="margin:6px 0 0">둘이 같은 답 ${f1(pc(s.hit,s.n))} · 상대 답 맞힌 비율 ${f1(pc(p.hit,p.n))} · 응답 ${n}명</p></li>`}).join('');
+ const days=(D.by_day||[]).slice(-14);const dMax=Math.max(1,...days.map(x=>x.n));
+ const dayB=days.length?days.map(x=>`<div style="display:grid;grid-template-columns:5.2em 1fr 3.5em;gap:8px;align-items:center;font-size:14px"><span>${x.d.slice(5).replace('-','. ')}.</span>${bar(pc(x.n,dMax),'var(--brass)')}<span class="note" style="text-align:right">${x.n}쌍</span></div>`).join(''):'<p class="muted">아직 없어요.</p>';
+ app.innerHTML=`<div class="col">
+ <div class="doc">${formHead('사랑 법정 통계실','열람 전용')}
+  <h1 class="jt" style="margin-bottom:6px">판결 ${tot.toLocaleString()}건</h1>
+  <p class="muted" style="text-align:center;margin-top:0">${ppl.toLocaleString()}명 · ${dt(D.first)} ~ ${dt(D.last)}</p>
+  <dl class="meta"><dt>러브맵</dt><dd>평균 ${lmAvg.toFixed(1)} / ${N}개 적중</dd><dt>수집</dt><dd>판결이 나오면 이름 없이 답, 예상, 유형, 점수만 저장. 같은 커플은 한 번만 세요.</dd></dl>
+  ${tot<100?'<p class="note">100쌍이 넘기 전까지는 숫자가 크게 흔들릴 수 있어요.</p>':''}
+ </div>
+ ${sec('제1장','사랑 유형 분포',types+'<p class="note">괄호 속 "모의"는 무작위 답 2만 건 시뮬레이션 값이에요.</p>')}
+ ${sec('제2장','커플 조합 순위',pairs)}
+ ${sec('제3장','러브맵 적중 개수',lmB)}
+ ${sec('제4장','사랑 점수 분포',scB)}
+ ${sec('제5장','사랑 스타일',styB)}
+ ${sec('제6장','최근 14일 판결 수',dayB)}
+ <section><div class="sh"><span class="n">제7장</span><h2>질문별 답</h2></div><div class="doc">${old?'<p class="note">지금 질문 버전의 답만 보여요. 질문이 바뀌기 전 답은 따로 보관돼요.</p>':''}<ol style="padding-left:20px;margin:0">${qs}</ol>
+  <p class="note">"한쪽 쏠림"은 응답 20명 이상에서 한 선택지가 70%를 넘은 질문이에요. 바꿔볼 후보예요.</p></div></section>
+ </div>`;
+}
+
 function result(){
  if(S.pending&&!S.partner){S.partner=decode(S.pending);S.pending=null;save()}
  let A={name:S.me,a:S.a,p:S.p,acc:S.acc},B=S.partner;
@@ -663,6 +732,7 @@ function result(){
  const talks=Q.map((q,i)=>({q,i,same:A.a[i]===B.a[i],mA:A.p[i]!==B.a[i],mB:B.p[i]!==A.a[i]})).filter(x=>!x.same||x.mA||x.mB).sort((x,y)=>(y.mA+y.mB+!y.same)-(x.mA+x.mB+!x.same));
  const kA=typeKey(rA),kB=typeKey(rB),rp=rarity(kA,kB);
  const same=Q.filter((_,i)=>A.a[i]===B.a[i]).length;
+ sendStats(A,B,{kA,kB,cA,cB,sA,sB});
  app.innerHTML=`
  <div class="ruling">
   <div class="doc scalebox" style="padding:12px">${scaleSVG(A.name,B.name,tilt,kA,kB,A.acc,B.acc)}</div>
@@ -684,7 +754,7 @@ function result(){
   </div>
  </div>
  <section><div class="sh"><span class="n">제1장</span><h2>사랑 유형 감정서</h2></div><div class="grid2">${typeCard(A.name,A.a,'',A.acc,'')}${typeCard(B.name,B.a,'b',B.acc,'')}</div>
- <p class="rare">판례 희귀도 · 이 조합은 <b>${rareText(rp)} 확률</b>로 나와요<br><span class="note">무작위로 답한 모의재판 2만 건 기준이에요. 실제 사용자 통계는 아니에요.</span></p></section>
+ <p class="rare">판례 희귀도 · 이 조합은 <b>${rareText(rp)} 확률</b>로 나와요<br><span class="note">무작위로 답한 모의재판 2만 건 기준이에요. 실제 사용자 통계는 아니에요.</span><br><span class="note">이 판결은 이름 없이 익명 통계로만 모여요. 모이면 진짜 희귀도로 바꿔드릴게요.</span></p></section>
  <section><div class="sh"><span class="n">제2장</span><h2>사랑의 삼각형 감정 결과</h2></div><div class="doc"><div class="tri">${triSVG([{r:rA,c:'var(--a)'},{r:rB,c:'var(--b)'}])}
   <div class="legend"><div><span class="sw a"></span><b style="font-family:Jua;font-weight:400">${esc(A.name)}</b> 친밀감 ${rA.I} · 열정 ${rA.P} · 헌신 ${rA.C}</div><div><span class="sw b"></span><b style="font-family:Jua;font-weight:400">${esc(B.name)}</b> 친밀감 ${rB.I} · 열정 ${rB.P} · 헌신 ${rB.C}</div>
   <p class="note" style="margin:4px 0 0">${kA===kB?`두 사람 모두 ${TYPES[kA].ch}. 같은 모양으로 사랑하고 있어요.`:`${TYPES[kA].ch}와 ${TYPES[kB].ch}. 사랑하는 방식이 달라서, 서로 못 알아챈 사랑이 숨어 있을 수 있어요.`} 스턴버그는 두 삼각형이 비슷하게 겹칠수록 만족도가 높다고 봤어요.</p></div></div></div></section>
@@ -724,7 +794,9 @@ function result(){
  }).catch(()=>{const box=$('#storyBox');if(box)box.innerHTML='<p class="muted">이미지를 만들지 못했어요. 화면을 캡처해 공유해주세요.</p>'});
 }
 
-render();
+const route=()=>location.hash==='#stats'?statsView():render();
+window.addEventListener('hashchange',route);
+route();
 }
 </script>
 
