@@ -65,3 +65,62 @@ $$;
 
 revoke all on function public.love_stats() from public;
 grant execute on function public.love_stats() to anon;
+
+-- ============================================================
+-- 초대 링크 방: 두 사람이 링크로 만나서 진술서를 주고받는 곳.
+-- 판결 화면에 이름을 보여줘야 해서 여기에는 이름이 들어가요.
+-- 그래서 방 주소(무작위)를 아는 사람만 열 수 있고, 7일 뒤 자동으로 지워져요.
+-- 통계 표(results)와는 따로 있어요.
+-- ============================================================
+create table if not exists public.rooms (
+  id         text primary key check (id ~ '^[A-Za-z0-9]{10,24}$'),
+  created_at timestamptz not null default now(),
+  c1 text check (char_length(c1) <= 64),
+  c2 text check (char_length(c2) <= 64),
+  k1 text check (char_length(k1) <= 64),
+  k2 text check (char_length(k2) <= 64)
+);
+alter table public.rooms enable row level security;
+revoke all on public.rooms from anon, authenticated;
+
+-- 내 자리(1 또는 2)에 진술서 코드를 넣어요. 그 자리를 처음 쓴 기기만 고칠 수 있어요.
+create or replace function public.room_put(rid text, slot int, code text, tok text)
+returns json
+language plpgsql
+volatile
+security definer
+set search_path = public
+as $$
+declare r rooms;
+begin
+  delete from rooms where created_at < now() - interval '7 days';
+  if slot not in (1, 2) or char_length(tok) < 12 then raise exception 'bad input'; end if;
+  insert into rooms(id) values (rid) on conflict (id) do nothing;
+  select * into r from rooms where id = rid for update;
+  if slot = 1 then
+    if r.k1 is not null and r.k1 <> md5(tok) then raise exception 'slot taken'; end if;
+    update rooms set c1 = code, k1 = md5(tok) where id = rid returning * into r;
+  else
+    if r.k2 is not null and r.k2 <> md5(tok) then raise exception 'slot taken'; end if;
+    update rooms set c2 = code, k2 = md5(tok) where id = rid returning * into r;
+  end if;
+  return json_build_object('c1', r.c1, 'c2', r.c2);
+end;
+$$;
+
+-- 방 하나의 두 진술서를 읽어요 (방 주소를 알아야 해요).
+create or replace function public.room_get(rid text)
+returns json
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select json_build_object('c1', c1, 'c2', c2, 'k1', k1 is not null, 'k2', k2 is not null)
+  from rooms where id = rid and created_at > now() - interval '7 days';
+$$;
+
+revoke all on function public.room_put(text, int, text, text) from public;
+revoke all on function public.room_get(text) from public;
+grant execute on function public.room_put(text, int, text, text) to anon;
+grant execute on function public.room_get(text) to anon;
