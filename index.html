@@ -225,6 +225,8 @@ button{-webkit-tap-highlight-color:transparent}
 .sharetop .thumb img{width:96px;display:block;border:1px solid var(--line);border-radius:4px}
 .sharetop .thumb .muted{font-size:12px}
 .sharetop .st{font:18px Jua,sans-serif;color:var(--a)}.sharetop p{margin:2px 0 8px;font-size:14px}.sharetop .note{margin:6px 0 0}
+.why{margin-top:14px;background:var(--paper)}.why summary{cursor:pointer;font:15px Jua,sans-serif;color:var(--soft)}.why .fine{text-align:center;margin:8px 0 0}
+.more{margin-top:10px;background:var(--paper)}.more summary{cursor:pointer;font:15px Jua,sans-serif;color:var(--soft)}.more .issues{margin-top:10px}
 </style>
 
 </head>
@@ -798,7 +800,11 @@ function result(){
  const pct=tie?0:d/Math.min(sA,sB)*100;
  const tilt=tie?0:Math.max(-14,Math.min(14,(sA-sB)*.8));
  const td=today(),dateK=`${td.y}. ${td.m}. ${td.d}.`;
- const talks=Q.map((q,i)=>({q,i,same:A.a[i]===B.a[i],mA:A.p[i]!==B.a[i],mB:B.p[i]!==A.a[i]})).filter(x=>!x.same||x.mA||x.mB).sort((x,y)=>(y.mA+y.mB+!y.same)-(x.mA+x.mB+!x.same));
+ const talks=Q.map((q,i)=>({q,i,same:A.a[i]===B.a[i],mA:A.p[i]!==B.a[i],mB:B.p[i]!==A.a[i]})).sort((x,y)=>(y.mA+y.mB+!y.same)-(x.mA+x.mB+!x.same));
+ const hot=talks.filter(x=>!x.same||x.mA||x.mB),calm=talks.filter(x=>x.same&&!x.mA&&!x.mB);
+ const issueLi=x=>`<li><div class="q">${esc(x.q.s)}${x.same?'<span class="tag">같은 답</span>':'<span class="tag">답이 달라요</span>'}</div>
+  <div class="pair">${side(x.q,A,B,'a',A.a[x.i],B.p[x.i])}${side(x.q,B,A,'b',B.a[x.i],A.p[x.i])}</div>
+  <p class="p">${esc(x.q.p)}</p></li>`;
  const kA=typeKey(rA),kB=typeKey(rB),rr=rareInfo(kA,kB);
  const same=Q.filter((_,i)=>A.a[i]===B.a[i]).length;
  sendStats(A,B,{kA,kB,cA,cB,sA,sB});
@@ -816,36 +822,25 @@ function result(){
    <ol class="order">${tie?`<li>두 사람은 <em>똑같이 사랑함</em>을 확인한다.</li><li>이 판결에 대한 항소는 기각한다.</li>`
     :`<li>${J(W.name,'이','가')} ${esc(L.name)}보다 <em>${pct.toFixed(1)}% 더 사랑함</em>을 확인한다.</li><li>이 판결의 오차범위는 ±100%로 한다.</li>`}
     <li>${tie?'두 사람은 서로 꼭 안아주기 1회씩을':`${J(L.name,'은','는')} ${esc(W.name)}에게 꼭 안아주기 1회를`} 즉시 이행하라.</li><li>소송비용은 두 사람이 평생 나누어 부담한다.</li></ol>
-   <div class="sec">이유</div>
-   <div class="scroll"><table class="sum"><thead><tr><th>항목</th><th class="a">${esc(A.name)}</th><th class="b">${esc(B.name)}</th></tr></thead><tbody>
+   <details class="why"><summary>점수 자세히 보기</summary>   <div class="scroll"><table class="sum"><thead><tr><th>항목</th><th class="a">${esc(A.name)}</th><th class="b">${esc(B.name)}</th></tr></thead><tbody>
     <tr><td>상대 마음 맞히기 (60)</td><td>${cA}/${N} · ${xA.m.toFixed(1)}</td><td>${cB}/${N} · ${xB.m.toFixed(1)}</td></tr>
     <tr><td>사랑의 균형 (40)</td><td>${xA.t.toFixed(1)}</td><td>${xB.t.toFixed(1)}</td></tr>
-    <tr><td><b>사랑 점수</b></td><td><b>${sA.toFixed(1)}</b></td><td><b>${sB.toFixed(1)}</b></td></tr></tbody></table></div>
+    <tr><td><b>사랑 점수</b></td><td><b>${sA.toFixed(1)}</b></td><td><b>${sB.toFixed(1)}</b></td></tr></tbody></table></div><p class="fine">납부 방법 · 평생 무이자 할부 · 뽀뽀로 결제 가능</p></details>
    <div class="sign"><span>사랑 법정 재판장</span><span class="seal stampin">${sealSVG()}</span></div>
    <div class="row" style="justify-content:flex-end"><button class="btn sm" id="redo">재심 청구</button></div>
   </div>
  </div>
  <section><div class="sh"><span class="n">제1장</span><h2>사랑 유형 감정서</h2></div><div class="grid2">${typeCard(A.name,A.a,'',A.acc,'')}${typeCard(B.name,B.a,'b',B.acc,'')}</div>
  <p class="rare">${rr.html}<br><span class="note">이 판결은 이름 없이 익명 통계로만 모여요.</span></p></section>
- <section><div class="sh"><span class="n">제2장</span><h2>사랑의 삼각형 감정 결과</h2></div><div class="doc"><div class="tri">${triSVG([{r:rA,c:'var(--a)'},{r:rB,c:'var(--b)'}])}
+ <section><div class="sh"><span class="n">제2장</span><h2>사랑 모양 비교</h2></div><div class="doc"><div class="tri">${triSVG([{r:rA,c:'var(--a)'},{r:rB,c:'var(--b)'}])}
   <div class="legend"><div><span class="sw a"></span><b style="font-family:Jua;font-weight:400">${esc(A.name)}</b> 친밀감 ${rA.I} · 열정 ${rA.P} · 헌신 ${rA.C}</div><div><span class="sw b"></span><b style="font-family:Jua;font-weight:400">${esc(B.name)}</b> 친밀감 ${rB.I} · 열정 ${rB.P} · 헌신 ${rB.C}</div>
   <p class="note" style="margin:4px 0 0">${kA===kB?`두 사람 모두 ${TYPES[kA].ch}. 같은 모양으로 사랑하고 있어요.`:`${TYPES[kA].ch}와 ${TYPES[kB].ch}. 사랑하는 방식이 달라서, 서로 못 알아챈 사랑이 숨어 있을 수 있어요.`}</p></div></div></div></section>
- <section><div class="sh"><span class="n">제3장</span><h2>소송비용 계산서</h2></div><div class="doc bill">
-  <p class="note" style="text-align:center;margin-top:0">${caseNo()} · ${esc(A.name)} 대 ${esc(B.name)}</p>
-  <table><thead><tr><th>항목</th><th class="a">${esc(A.name)}</th><th class="b">${esc(B.name)}</th></tr></thead><tbody>
-   ${CK.map(k=>`<tr><td>${C3[k]}</td><td>×${rA[k]}</td><td>×${rB[k]}</td></tr>`).join('')}
-   <tr><td>상대 마음 맞힌 개수</td><td>×${cA}</td><td>×${cB}</td></tr>
-   <tr><td>사랑 스타일</td><td>${STY[topStyle(A.a)].n}</td><td>${STY[topStyle(B.a)].n}</td></tr>
-   <tr><td>일치한 진술</td><td colspan="2">×${same}</td></tr>
-   <tr class="tot"><td>사랑 점수 합계</td><td class="a">${sA.toFixed(1)}</td><td class="b">${sB.toFixed(1)}</td></tr></tbody></table>
-  <p class="fine">납부 방법 · 평생 무이자 할부 · 뽀뽀로 결제 가능</p></div></section>
- <section><div class="sh"><span class="n">제4장</span><h2>쟁점 정리</h2></div><p class="muted" style="margin-top:-6px">오늘 밤 둘이 변론할 쟁점 ${talks.length}건</p>
- ${talks.length?`<ol class="issues">${talks.map(x=>`<li><div class="q">${esc(x.q.s)}${x.same?'<span class="tag">같은 답</span>':'<span class="tag">답이 달라요</span>'}</div>
-  <div class="pair">${side(x.q,A,B,'a',A.a[x.i],B.p[x.i])}${side(x.q,B,A,'b',B.a[x.i],A.p[x.i])}</div>
-  <p class="p">${esc(x.q.p)}</p></li>`).join('')}</ol>`:'<div class="doc">12개 진술이 모두 같고 예상도 다 맞혔어요. 본 법정은 두 사람이 사실 한 사람이 아닌지 의심 중이에요.</div>'}
+ <section><div class="sh"><span class="n">제3장</span><h2>쟁점 정리</h2></div><p class="muted" style="margin-top:-6px">답이 다르거나 예상이 빗나간 쟁점 ${hot.length}건</p>
+ ${hot.length?`<ol class="issues">${hot.map(issueLi).join('')}</ol>`:'<div class="doc">12개 진술이 모두 같고 예상도 다 맞혔어요. 본 법정은 두 사람이 사실 한 사람이 아닌지 의심 중이에요.</div>'}
+ ${calm.length&&hot.length?`<details class="more"><summary>둘 다 같은 답, 예상도 맞힌 문제 ${calm.length}개 펼쳐보기</summary><ol class="issues" style="counter-reset:q ${hot.length}">${calm.map(issueLi).join('')}</ol></details>`:''}
  </section>
- <section><div class="sh"><span class="n">제5장</span><h2>화해 권고</h2></div>
- <div class="doc"><div class="duo"><div>${charSVG(kA,A.acc)}${esc(A.name)}</div><div class="mid"><svg viewBox="0 0 40 40">${heart(20,8,1.3,'currentColor')}</svg></div><div>${charSVG(kB,B.acc)}${esc(B.name)}</div></div>
+ <section><div class="sh"><span class="n">제4장</span><h2>화해 권고</h2></div>
+ <div class="doc">
  <p style="text-align:center;margin:8px 0 12px" class="hand">본 법정은 ${TYPES[kA].ch}와 ${TYPES[kB].ch}에게 다음과 같이 화해를 권고한다</p>
  <ol class="terms">${tipsFor(rA,rB,cA,cB,A,B).map(t=>`<li><h3>${t.h}</h3><p>${t.b}</p></li>`).join('')}</ol></div></section>
 `;
