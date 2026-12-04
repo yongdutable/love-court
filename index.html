@@ -80,7 +80,8 @@ input:focus{outline:none;border-bottom-color:var(--a)}
 .cast{display:flex;flex-wrap:wrap;justify-content:center}
 .cast svg{width:14.28%;height:auto;display:block}
 .stage{position:relative;background:var(--yel2);border:1px solid var(--hair);border-radius:6px;padding:10px 8px 26px;margin:0 0 16px}
-.stage::after{content:"출석한 사랑 유형 7인";position:absolute;left:0;right:0;bottom:6px;text-align:center;font:700 14px Gaegu,sans-serif;color:var(--soft)}
+.cast svg{filter:brightness(0);opacity:.13}
+.stage::after{content:"7가지 사랑 유형 중 우리는?";position:absolute;left:0;right:0;bottom:6px;text-align:center;font:700 14px Gaegu,sans-serif;color:var(--soft)}
 /* 질문 */
 .prog{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
 .hearts{display:flex;gap:3px;margin-bottom:18px}
@@ -227,6 +228,7 @@ button{-webkit-tap-highlight-color:transparent}
 .sharetop .st{font:18px Jua,sans-serif;color:var(--a)}.sharetop p{margin:2px 0 8px;font-size:14px}.sharetop .note{margin:6px 0 0}
 .why{margin-top:14px;background:var(--paper)}.why summary{cursor:pointer;font:15px Jua,sans-serif;color:var(--soft)}.why .fine{text-align:center;margin:8px 0 0}
 .more{margin-top:10px;background:var(--paper)}.more summary{cursor:pointer;font:15px Jua,sans-serif;color:var(--soft)}.more .issues{margin-top:10px}
+.gal{margin-top:16px}.galg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}.gi{background:#fff;border:1px solid var(--hair);border-radius:6px;padding:10px;text-align:center}.gi.me{border-color:var(--a)}.gi svg{width:70%;height:auto;display:block;margin:0 auto}.gi b{display:block;font:17px Jua,sans-serif}.gi span{font-size:12.5px;color:var(--soft)}.gi p{font-size:13px;margin:6px 0 0;text-align:left;line-height:1.5}
 </style>
 
 </head>
@@ -428,11 +430,18 @@ const P={
   b:()=>`${legs(140,13,22,'#3b2a22')}${arm(40,96,24,108,'#5e78b6')}${arm(118,100,134,112,'#5e78b6')}
   <g transform="rotate(-8 140 118)"><path d="${rectD(128,104,24,30,2)}" ${penF('#fff6e4',1.4)}/><path d="M132 112 h16 M132 118 h16 M132 124 h10" ${pen(1)}/><circle cx="146" cy="130" r="4" ${penF('#c94a5e',1)}/></g>`}
 };
-const ACC=['리본','나비넥타이','없음'];
+const ACC=['리본','나비넥타이','없음','꽃핀','베레모','선글라스','목도리'];
+const ACC_ORDER=[0,1,3,4,5,6,2];
 const ACCPOS={IPC:[[110,54],[80,140]],IP:[[126,56],[80,139]],IC:[[116,40],[80,96]],PC:[[118,34],[80,142]],I:[[100,22],[80,118]],P:[[128,40],[80,92]],C:[[114,28],[81,104]]};
-const accSVG=(x,full,k)=>{const [r,t]=ACCPOS[k];
- return x===0?`<g transform="translate(${r[0]},${r[1]}) rotate(14) scale(1.45)"><path d="M0 0 L-12 -8 L-12 8Z M0 0 L12 -8 L12 8Z" ${penF('#e8798b',1.5)}/><circle r="3.4" ${penF('#c94a5e',1.4)}/></g>`
- :x===1&&full?`<g transform="translate(${t[0]},${t[1]}) scale(1.35)"><path d="M0 0 L-11 -7 L-11 7Z M0 0 L11 -7 L11 7Z" ${penF('#3b2a22',1.2)}/><circle r="3" fill="#3b2a22"/></g>`:''};
+const EYEPOS={IPC:[80,104],IP:[80,113],IC:[78,74],PC:[80,116],I:[80,44],P:[80,62],C:[81,80]};
+const accSVG=(x,full,k)=>{const [r,t]=ACCPOS[k],[ex,ey]=EYEPOS[k];
+ if(x===0)return `<g transform="translate(${r[0]},${r[1]}) rotate(14) scale(1.45)"><path d="M0 0 L-12 -8 L-12 8Z M0 0 L12 -8 L12 8Z" ${penF('#e8798b',1.5)}/><circle r="3.4" ${penF('#c94a5e',1.4)}/></g>`;
+ if(x===1)return full?`<g transform="translate(${t[0]},${t[1]}) scale(1.35)"><path d="M0 0 L-11 -7 L-11 7Z M0 0 L11 -7 L11 7Z" ${penF('#3b2a22',1.2)}/><circle r="3" fill="#3b2a22"/></g>`:'';
+ if(x===3)return `<g transform="translate(${r[0]},${r[1]}) scale(1.3)">${[0,72,144,216,288].map(a=>`<ellipse cx="0" cy="-6" rx="4.6" ry="6.4" transform="rotate(${a})" ${penF('#f6c1d0',1.2)}/>`).join('')}<circle r="3.6" ${penF('#f2c94c',1.2)}/></g>`;
+ if(x===4)return `<g transform="translate(${r[0]-4},${r[1]+2}) rotate(16)"><path d="M-22 4 Q-20 -12 0 -13 Q22 -12 22 4 Q0 9 -22 4Z" ${penF('#c94a5e',1.6)}/><path d="M-20 3 Q0 7 20 3" ${pen(1.2)}/><path d="M0 -13 v-5" ${pen(2.2)}/></g>`;
+ if(x===5)return `<g><path d="M${ex-18} ${ey-6} h13 q2 0 2 3 q-1 9 -9 9 q-7 0 -8 -9 q0 -3 2 -3z M${ex+5} ${ey-6} h13 q2 0 2 3 q-1 9 -8 9 q-8 0 -9 -9 q0 -3 2 -3z" ${penF('#3b2a22',1.4)}/><path d="M${ex-3} ${ey-4} q3 -2 6 0" ${pen(1.6)}/><path d="M${ex-14} ${ey-3} l4 0" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".7"/><path d="M${ex+9} ${ey-3} l4 0" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".7"/></g>`;
+ if(x===6)return full?`<g transform="translate(${t[0]},${t[1]})"><path d="M-24 -5 Q0 3 24 -5 L24 4 Q0 12 -24 4Z" ${penF('#e8798b',1.5)}/><path d="M-10 -1 v9 M-2 1 v9 M6 1 v8 M14 -1 v8" stroke="#c94a5e" stroke-width="1.2" opacity=".6"/><path d="M12 5 l4 18 l8 -2 l-4 -17" ${penF('#e8798b',1.5)}/><path d="M16 23 l1 4 M20 22 l1 4" ${pen(1.2)}/></g>`:'';
+ return ''};
 const charInner=(k,x=2,full=true)=>{SEED=[...k].reduce((s,c)=>s*31+c.charCodeAt(0),11)%2147483647||7;return full?`${ground}${P[k].b()}${P[k].h()}${accSVG(x,1,k)}`:`${P[k].h()}${accSVG(x,0,k)}`};
 const charSVG=(k,x=2,full=true)=>`<svg viewBox="${full?'0 -4 160 204':'0 -4 160 152'}" role="img" aria-label="${TYPES[k].ch}">${charInner(k,x,full)}</svg>`;
 const sealSVG=(t1='사랑',t2='법정')=>`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="50" cy="50" r="37" fill="none" stroke="currentColor" stroke-width="1.2"/>${heart(50,15,.55,'currentColor')}<text x="50" y="56" text-anchor="middle" font-family="Jua" font-size="20" fill="currentColor">${t1}</text><text x="50" y="78" text-anchor="middle" font-family="Jua" font-size="20" fill="currentColor">${t2}</text></svg>`;
@@ -455,7 +464,7 @@ const formHead=(t,no)=>`<div class="form-head"><div>${gavelIcon}</div><div class
 
 function encode(name,a,p,acc){const v=a.map((x,i)=>x*4+p[i]);const chk=v.reduce((s,x,i)=>s+x*(i+1),0)%16;return name+':2'+(acc??2)+v.map(x=>AL[x]).join('')+AL[chk]}
 function decode(code){
- const m=String(code).trim().replace(/\s+/g,'').match(/^(.+?)[:：]2([0-2])([A-HJ-NP-Ra-hj-np-r]{13})$/);
+ const m=String(code).trim().replace(/\s+/g,'').match(/^(.+?)[:：]2([0-6])([A-HJ-NP-Ra-hj-np-r]{13})$/);
  if(!m)return null;
  const v=[...m[3].toUpperCase()].map(c=>AL.indexOf(c));const chk=v.pop();
  if(v.reduce((s,x,i)=>s+x*(i+1),0)%16!==chk)return null;
@@ -500,7 +509,7 @@ function intro(){
     <div class="k"><span class="lbl a">원고</span></div><div class="v"><input id="me" maxlength="12" required placeholder="나의 이름 (예: 김사랑)" value="${esc(S.me)}" aria-label="원고 이름"></div>
     <div class="k"><span class="lbl b">피고</span></div><div class="v"><input id="you" maxlength="12" required placeholder="애인의 이름 (예: 이두근)" value="${esc(S.you)}" aria-label="피고 이름"></div>
     <div class="k">청구 취지</div><div class="v" style="padding-block:11px;font-size:15px">누가 더 사랑하는지 확실하게 가려주세요.</div>
-    <div class="k">출석 복장</div><div class="v"><div class="row" id="accs">${ACC.map((t,i)=>`<button type="button" class="chip ${S.acc===i?'sel':''}" data-x="${i}">${t}</button>`).join('')}</div><div class="note" style="margin-top:4px">캐릭터 모습만 바뀌고 판결과는 상관없어요</div></div>
+    <div class="k">출석 복장</div><div class="v"><div class="row" id="accs">${ACC_ORDER.map(i=>`<button type="button" class="chip ${S.acc===i?'sel':''}" data-x="${i}">${ACC[i]}</button>`).join('')}</div><div class="note" style="margin-top:4px">캐릭터 모습만 바뀌고 판결과는 상관없어요</div></div>
    </div>
    <div class="cut">접 수 증</div>
    <div class="row" style="justify-content:space-between"><span class="hand" style="color:var(--soft);font-size:17px">유리한 답도 불리한 답도 없어요</span><span class="row"><button class="btn">소장 접수하기</button>${S.a.length===N?'<button type="button" class="btn ghost" id="back">내 판결 보기</button>':''}</span></div>
@@ -843,6 +852,7 @@ function result(){
  <div class="doc">
  <p style="text-align:center;margin:8px 0 12px" class="hand">본 법정은 ${TYPES[kA].ch}와 ${TYPES[kB].ch}에게 다음과 같이 화해를 권고한다</p>
  <ol class="terms">${tipsFor(rA,rB,cA,cB,A,B).map(t=>`<li><h3>${t.h}</h3><p>${t.b}</p></li>`).join('')}</ol></div></section>
+ <details class="more gal"><summary>다른 사랑 유형 보러가기 (7가지)</summary><div class="galg">${Object.keys(TYPES).map(k=>`<div class="gi ${k===kA||k===kB?'me':''}">${charSVG(k,2,true)}<b>${TYPES[k].ch}</b><span>${TYPES[k].n}</span><p>${TYPES[k].d}</p></div>`).join('')}</div></details>
 `;
  $('#redo').onclick=()=>{S={...fresh,me:S.me,you:S.you,acc:S.acc};render()};
  storyBlob=null;
