@@ -475,8 +475,8 @@ function intro(){
   ${S.pending?`<p class="mine" style="margin:0 0 14px"><b>${esc(S.you)}</b>의 진술서는 봉인했어요. 이제 <b>${esc(S.me)}</b> 차례예요.</p>`:''}
   <form id="f">
    <div class="ftable">
-    <div class="k"><span class="lbl a">원고</span></div><div class="v"><input id="me" maxlength="12" required placeholder="나의 이름 (예: 원배)" value="${esc(S.me)}" aria-label="원고 이름"></div>
-    <div class="k"><span class="lbl b">피고</span></div><div class="v"><input id="you" maxlength="12" required placeholder="애인의 이름 (예: 지수)" value="${esc(S.you)}" aria-label="피고 이름"></div>
+    <div class="k"><span class="lbl a">원고</span></div><div class="v"><input id="me" maxlength="12" required placeholder="나의 이름 (예: 김사랑)" value="${esc(S.me)}" aria-label="원고 이름"></div>
+    <div class="k"><span class="lbl b">피고</span></div><div class="v"><input id="you" maxlength="12" required placeholder="애인의 이름 (예: 이두근)" value="${esc(S.you)}" aria-label="피고 이름"></div>
     <div class="k">청구 취지</div><div class="v" style="padding-block:11px;font-size:15px">누가 더 사랑하는지 확실하게 가려주세요.</div>
     <div class="k">출석 복장</div><div class="v"><div class="row" id="accs">${ACC.map((t,i)=>`<button type="button" class="chip ${S.acc===i?'sel':''}" data-x="${i}">${t}</button>`).join('')}</div><div class="note" style="margin-top:4px">캐릭터 모습만 바뀌고 판결과는 상관없어요</div></div>
    </div>
@@ -527,7 +527,7 @@ function done(){
   <p class="muted">아래 코드를 ${esc(S.you)}에게 보내고, ${esc(S.you)}의 코드를 받아 넣으면 판결이 나와요.</p>
   <div class="ftable" style="margin-top:12px">
    <div class="k">내 코드</div><div class="v"><div class="code">${esc(code)}</div><div class="row" style="margin-top:8px"><button class="btn sm" id="copy">코드 복사</button><span class="note" id="cmsg">카톡으로 보내주세요</span></div></div>
-   <div class="k">${esc(S.you)}의 코드</div><div class="v"><input id="pc" placeholder="예: 지수:22ABCD..." autocomplete="off"><p class="err" id="perr" style="margin:6px 0 0"></p></div>
+   <div class="k">${esc(S.you)}의 코드</div><div class="v"><input id="pc" placeholder="예: 이두근:22ABCD..." autocomplete="off"><p class="err" id="perr" style="margin:6px 0 0"></p></div>
   </div>
   <div class="row" style="margin-top:14px;justify-content:flex-end"><button class="btn" id="go">판결 선고 요청</button></div>
   <div class="cut">한 기기로 하고 있다면</div>
