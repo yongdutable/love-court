@@ -613,6 +613,17 @@ function rarity(kA,kB){
  return RARE[kA]*RARE[kB]*(kA===kB?1:2);
 }
 const rareText=p=>p<.01?'1% 미만의':`약 ${(p*100).toFixed(p<.1?1:0)}%의`;
+/* 실제 판결이 100건을 넘으면 실제 커플 기준 희귀도, 그 전에는 예상 희귀도 */
+let LIVE=ls.get('love-live');
+function rareInfo(kA,kB){
+ const t=LIVE&&LIVE.total||0;
+ if(t>100){const pr=LIVE.pairs||{},n=(pr[kA+'+'+kB]||0)+(kA!==kB?(pr[kB+'+'+kA]||0):0),p=n/t;
+  const v=n===0?'':p<.01?'1% 미만':`약 ${(p*100).toFixed(p<.1?1:0)}%`;
+  return n===0?{html:`판례 희귀도 · 실제 커플 중 <b>처음 나온 조합</b>이에요`,story:'실제 커플 중 처음 나온 조합이에요'}
+   :{html:`판례 희귀도 · 실제 커플 중 <b>${v}</b>만 나온 조합이에요`,story:`실제 커플 중 ${v}만 나온 조합이에요`}}
+ const p=rarity(kA,kB);
+ return {html:`예상 희귀도 · 이 조합은 <b>${rareText(p)} 확률</b>로 나와요`,story:`이 조합은 ${rareText(p)} 확률로 나와요`};
+}
 const charImg=(k,x)=>new Promise(res=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>res(null);im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="392" height="500" viewBox="0 -4 160 204">${charInner(k,x,true)}</svg>`)});
 let storyBlob=null;
 async function drawStory(o){
@@ -667,6 +678,7 @@ function sendStats(A,B,o){
  try{fetch(STATS.url.replace(/\/+$/,'')+'/rest/v1/results',{method:'POST',headers:{...statsHead(),Prefer:'return=minimal'},body:JSON.stringify(body),keepalive:true})
   .then(r=>{if(r.ok||r.status===409){sent.push(id);ls.set('love-sent',sent.slice(-30))}}).catch(()=>{})}catch(e){}
 }
+function prefetchLive(){if(!statsOn())return;loadStats().then(d=>{LIVE={total:d.total||0,pairs:d.pairs||{}};ls.set('love-live',LIVE)}).catch(()=>{})}
 async function loadStats(){const r=await fetch(STATS.url.replace(/\/+$/,'')+'/rest/v1/rpc/love_stats',{method:'POST',headers:statsHead(),body:'{}'});if(!r.ok)throw new Error(r.status);return r.json()}
 
 /* ---------- 초대 링크 방 (링크로 만나서 진술서 주고받기) ---------- */
@@ -722,7 +734,7 @@ async function statsView(){
  const dt=s=>{if(!s)return '-';const d=new Date(s);return `${d.getFullYear()}. ${d.getMonth()+1}. ${d.getDate()}.`};
  const sec=(n,t,b)=>`<section><div class="sh"><span class="n">${n}</span><h2>${t}</h2></div><div class="doc">${b}</div></section>`;
  const tk=Object.keys(TYPES).sort((x,y)=>(ty[y]||0)-(ty[x]||0));
- const types=tk.map(k=>`<div style="margin:0 0 10px"><b style="font-family:Jua;font-weight:400">${TYPES[k].ch}</b> <span class="muted">${TYPES[k].n}</span><span style="float:right">${f1(pc(ty[k]||0,ppl))} <span class="note">(${ty[k]||0}명 · 모의 ${f1(RARE[k]*100)})</span></span>${bar(pc(ty[k]||0,ppl))}</div>`).join('');
+ const types=tk.map(k=>`<div style="margin:0 0 10px"><b style="font-family:Jua;font-weight:400">${TYPES[k].ch}</b> <span class="muted">${TYPES[k].n}</span><span style="float:right">${f1(pc(ty[k]||0,ppl))} <span class="note">(${ty[k]||0}명 · 예상 ${f1(RARE[k]*100)})</span></span>${bar(pc(ty[k]||0,ppl))}</div>`).join('');
  const pk=Object.keys(pr).sort((x,y)=>pr[y]-pr[x]);
  const nm=k=>k.split('+').map(x=>TYPES[x]?TYPES[x].ch:x).join(' + ');
  const pairs=pk.length?`<ol style="margin:0;padding-left:20px">${pk.slice(0,10).map(k=>`<li style="margin:0 0 6px">${nm(k)} <span style="float:right">${f1(pc(pr[k],tot))} <span class="note">(${pr[k]}쌍)</span></span></li>`).join('')}</ol>${pk.length>10?`<p class="note">그 밖에 ${pk.length-10}가지 조합</p>`:''}`:'<p class="muted">아직 없어요.</p>';
@@ -750,7 +762,7 @@ async function statsView(){
   <dl class="meta"><dt>러브맵</dt><dd>평균 ${lmAvg.toFixed(1)} / ${N}개 적중</dd><dt>수집</dt><dd>판결이 나오면 이름 없이 답, 예상, 유형, 점수만 저장. 같은 커플은 한 번만 세요.</dd></dl>
   ${tot<100?'<p class="note">100쌍이 넘기 전까지는 숫자가 크게 흔들릴 수 있어요.</p>':''}
  </div>
- ${sec('제1장','사랑 유형 분포',types+'<p class="note">괄호 속 "모의"는 무작위 답 2만 건 시뮬레이션 값이에요.</p>')}
+ ${sec('제1장','사랑 유형 분포',types+'<p class="note">괄호 속 "예상"은 실제 판결이 100건을 넘기 전까지 결과 화면에 보이는 예상 희귀도의 바탕이에요. 100건이 넘으면 결과 화면은 실제 커플 기준으로 바뀌어요.</p>')}
  ${sec('제2장','커플 조합 순위',pairs)}
  ${sec('제3장','러브맵 적중 개수',lmB)}
  ${sec('제4장','사랑 점수 분포',scB)}
@@ -776,7 +788,7 @@ function result(){
  const tilt=tie?0:Math.max(-14,Math.min(14,(sA-sB)*.8));
  const td=today(),dateK=`${td.y}. ${td.m}. ${td.d}.`;
  const talks=Q.map((q,i)=>({q,i,same:A.a[i]===B.a[i],mA:A.p[i]!==B.a[i],mB:B.p[i]!==A.a[i]})).filter(x=>!x.same||x.mA||x.mB).sort((x,y)=>(y.mA+y.mB+!y.same)-(x.mA+x.mB+!x.same));
- const kA=typeKey(rA),kB=typeKey(rB),rp=rarity(kA,kB);
+ const kA=typeKey(rA),kB=typeKey(rB),rr=rareInfo(kA,kB);
  const same=Q.filter((_,i)=>A.a[i]===B.a[i]).length;
  sendStats(A,B,{kA,kB,cA,cB,sA,sB});
  app.innerHTML=`
@@ -800,7 +812,7 @@ function result(){
   </div>
  </div>
  <section><div class="sh"><span class="n">제1장</span><h2>사랑 유형 감정서</h2></div><div class="grid2">${typeCard(A.name,A.a,'',A.acc,'')}${typeCard(B.name,B.a,'b',B.acc,'')}</div>
- <p class="rare">판례 희귀도 · 이 조합은 <b>${rareText(rp)} 확률</b>로 나와요<br><span class="note">무작위로 답한 모의재판 2만 건 기준이에요. 실제 사용자 통계는 아니에요.</span><br><span class="note">이 판결은 이름 없이 익명 통계로만 모여요. 모이면 진짜 희귀도로 바꿔드릴게요.</span></p></section>
+ <p class="rare">${rr.html}<br><span class="note">이 판결은 이름 없이 익명 통계로만 모여요.</span></p></section>
  <section><div class="sh"><span class="n">제2장</span><h2>사랑의 삼각형 감정 결과</h2></div><div class="doc"><div class="tri">${triSVG([{r:rA,c:'var(--a)'},{r:rB,c:'var(--b)'}])}
   <div class="legend"><div><span class="sw a"></span><b style="font-family:Jua;font-weight:400">${esc(A.name)}</b> 친밀감 ${rA.I} · 열정 ${rA.P} · 헌신 ${rA.C}</div><div><span class="sw b"></span><b style="font-family:Jua;font-weight:400">${esc(B.name)}</b> 친밀감 ${rB.I} · 열정 ${rB.P} · 헌신 ${rB.C}</div>
   <p class="note" style="margin:4px 0 0">${kA===kB?`두 사람 모두 ${TYPES[kA].ch}. 같은 모양으로 사랑하고 있어요.`:`${TYPES[kA].ch}와 ${TYPES[kB].ch}. 사랑하는 방식이 달라서, 서로 못 알아챈 사랑이 숨어 있을 수 있어요.`} 스턴버그는 두 삼각형이 비슷하게 겹칠수록 만족도가 높다고 봤어요.</p></div></div></div></section>
@@ -828,7 +840,7 @@ function result(){
  $('#redo').onclick=()=>{S={...fresh,me:S.me,you:S.you,acc:S.acc};render()};
  storyBlob=null;
  drawStory({no:'제'+caseNo().slice(-4)+'호',case:`사건 ${caseNo()} 내가 더 사랑해 청구 소송`,kA,kB,xA:A.acc??2,xB:B.acc??2,nA:A.name,nB:B.name,tA:`${TYPES[kA].ch} · ${TYPES[kA].n}`,tB:`${TYPES[kB].ch} · ${TYPES[kB].n}`,
-  verdict:tie?'두 사람은\n똑같이 사랑함':`${W.name}${jong(W.name)?'이':'가'} ${L.name}보다\n${pct.toFixed(1)}% 더 사랑함`,sub:tie?'을 확인한다. 항소는 기각한다.':'을 확인한다. (오차범위 ±100%)',lm:`러브맵 적중 · ${A.name} ${cA}개, ${B.name} ${cB}개`,rare:`이 조합은 ${rareText(rp)} 확률로 나와요`,date:dateK}).then(cv=>{
+  verdict:tie?'두 사람은\n똑같이 사랑함':`${W.name}${jong(W.name)?'이':'가'} ${L.name}보다\n${pct.toFixed(1)}% 더 사랑함`,sub:tie?'을 확인한다. 항소는 기각한다.':'을 확인한다. (오차범위 ±100%)',lm:`러브맵 적중 · ${A.name} ${cA}개, ${B.name} ${cB}개`,rare:rr.story,date:dateK}).then(cv=>{
   const box=$('#storyBox');if(!box)return;
   try{const url=cv.toDataURL('image/png');box.innerHTML='';const im=new Image();im.alt='사랑 법정 판결문 이미지';im.src=url;box.appendChild(im);
    cv.toBlob(b=>{storyBlob=b;const btn=$('#saveImg');if(!btn||!b)return;btn.hidden=false;
@@ -842,6 +854,7 @@ function result(){
 
 const route=()=>location.hash==='#stats'?statsView():render();
 window.addEventListener('hashchange',route);
+prefetchLive();
 roomJoin().finally(route);
 }
 </script>
