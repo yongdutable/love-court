@@ -155,6 +155,18 @@ section{margin-top:40px}
 .issues .q{font:16px Jua,sans-serif;margin-bottom:8px}
 .issues .q::before{counter-increment:q;content:"쟁점 " counter(q);font:12px "Gowun Dodum",sans-serif;color:var(--a);border:1px solid var(--a);border-radius:3px;padding:0 5px;margin-right:8px;vertical-align:2px}
 .issues .c{font-size:14px;margin:3px 0}
+.issues .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.side{border:1px solid var(--hair);border-top:3px solid var(--a);border-radius:4px;padding:8px 9px;background:#fff}
+.side.b{border-top-color:var(--b)}
+.side .who{font:14px Jua,sans-serif;color:var(--a);margin-bottom:5px}.side.b .who{color:var(--b)}
+.ans{display:flex;gap:6px;align-items:flex-start;font-size:13.5px;line-height:1.45}
+.ans i{flex:none;font:12px/20px Jua,sans-serif;font-style:normal;width:20px;height:20px;border-radius:50%;text-align:center;background:var(--a);color:#fff}
+.side.b .ans i{background:var(--b)}
+.guess{margin-top:8px;padding-top:7px;border-top:1px dashed var(--line)}
+.guess .gl{font-size:11.5px;color:var(--soft);margin-bottom:4px;line-height:1.4}
+.guess .gl b{font-weight:700;margin-left:2px;white-space:nowrap}
+.guess.hit .gl b{color:#3f8a5a}.guess.miss .gl b{color:#c0532f}
+.guess .ans{font-size:12.5px;color:var(--soft)}.guess .ans i{background:var(--paper)!important;color:var(--soft);border:1px solid var(--line);line-height:18px}
 .issues .p{margin-top:10px;padding:8px 12px;border-left:2px solid var(--brass);background:var(--yel2);font-size:14px}
 .tag{font:11px "Gowun Dodum",sans-serif;padding:0 5px;border:1px solid var(--line);color:var(--soft);border-radius:3px;margin-left:6px;vertical-align:2px;white-space:nowrap}
 .duo{display:flex;align-items:flex-end;justify-content:center;max-width:400px;margin:0 auto 4px}
@@ -630,6 +642,10 @@ async function drawStory(o){
 }
 
 /* ---------- 판결 선고 ---------- */
+const ANS=(q,k)=>`<div class="ans"><i>${'가나다라'[k]}</i><span>${esc(q.o[k][0])}</span></div>`;
+function side(q,P,O,cls,mine,guess){const hit=mine===guess;
+ return `<div class="side ${cls}"><div class="who">${esc(P.name)}의 답</div>${ANS(q,mine)}
+ <div class="guess ${hit?'hit':'miss'}"><div class="gl">${esc(O.name)}의 예상 <b>${hit?'✓ 맞힘':'✗ 빗나감'}</b></div>${hit?'':ANS(q,guess)}</div></div>`}
 function result(){
  if(S.pending&&!S.partner){S.partner=decode(S.pending);S.pending=null;save()}
  let A={name:S.me,a:S.a,p:S.p,acc:S.acc},B=S.partner;
@@ -682,9 +698,8 @@ function result(){
    <tr class="tot"><td>사랑 점수 합계</td><td class="a">${sA.toFixed(1)}</td><td class="b">${sB.toFixed(1)}</td></tr></tbody></table>
   <p class="fine">납부 방법 · 평생 무이자 할부 · 뽀뽀로 결제 가능</p></div></section>
  <section><div class="sh"><span class="n">제4장</span><h2>쟁점 정리</h2></div><p class="muted" style="margin-top:-6px">오늘 밤 둘이 변론할 쟁점 ${talks.length}건</p>
- ${talks.length?`<ol class="issues">${talks.map(x=>`<li><div class="q">${esc(x.q.s)}${!x.same?'<span class="tag">진술 불일치</span>':''}${x.mA||x.mB?'<span class="tag">예상 빗나감</span>':''}</div>
-  <p class="c"><span class="lbl a">${esc(A.name)}</span>${esc(x.q.o[A.a[x.i]][0])}${x.mB?` <span class="muted">· ${J(B.name,'은','는')} "${esc(x.q.o[B.p[x.i]][0])}" 예상</span>`:''}</p>
-  <p class="c"><span class="lbl b">${esc(B.name)}</span>${esc(x.q.o[B.a[x.i]][0])}${x.mA?` <span class="muted">· ${J(A.name,'은','는')} "${esc(x.q.o[A.p[x.i]][0])}" 예상</span>`:''}</p>
+ ${talks.length?`<ol class="issues">${talks.map(x=>`<li><div class="q">${esc(x.q.s)}${x.same?'<span class="tag">같은 답</span>':'<span class="tag">답이 달라요</span>'}</div>
+  <div class="pair">${side(x.q,A,B,'a',A.a[x.i],B.p[x.i])}${side(x.q,B,A,'b',B.a[x.i],A.p[x.i])}</div>
   <p class="p">${esc(x.q.p)}</p></li>`).join('')}</ol>`:'<div class="doc">12개 진술이 모두 같고 예상도 다 맞혔어요. 본 법정은 두 사람이 사실 한 사람이 아닌지 의심 중이에요.</div>'}
  </section>
  <section><div class="sh"><span class="n">제5장</span><h2>화해 권고</h2></div>
