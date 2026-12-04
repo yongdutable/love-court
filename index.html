@@ -654,7 +654,7 @@ function side(q,P,O,cls,mine,guess){const hit=mine===guess;
  return `<div class="side ${cls}"><div class="who">${esc(P.name)}의 답</div>${ANS(q,mine)}
  <div class="guess ${hit?'hit':'miss'}"><div class="gl">${esc(O.name)}의 예상 <b>${hit?'✓ 맞힘':'✗ 빗나감'}</b></div>${hit?'':ANS(q,guess)}</div></div>`}
 /* ---------- 익명 통계 (이름은 보내지 않아요) ---------- */
-const STATS={url:'',key:''};
+const STATS={url:'https://odiddbzlnpxqhomwsobt.supabase.co',key:'sb_publishable_j7VAj5BbZboAexDRAFwjWQ_OQbcwg-G'};
 const QV=(()=>{const s=Q.map(q=>q.s+'|'+q.o.map(o=>o[0]).join('|')).join('#');let h=7;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h.toString(36)})();
 const statsOn=()=>!!(STATS.url&&STATS.key);
 const statsHead=()=>{const h={apikey:STATS.key,'Content-Type':'application/json'};if(/^eyJ/.test(STATS.key))h.Authorization='Bearer '+STATS.key;return h};
