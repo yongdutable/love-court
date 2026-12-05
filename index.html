@@ -388,6 +388,17 @@ header .plq>span>span{font:23px/1 var(--logo);letter-spacing:.08em;color:var(--i
 .sign{gap:12px}
 .how .verdict-tease{margin:18px 0 0}
 
+
+/* r6: 현판 - 피그마에서 직접 고친 배치 (왼쪽 정렬 두 줄, 둘째 줄 들여쓰기, 청구 소송은 옆에 작게) */
+.hyeon .pp{display:block;min-height:0;padding:22px 14px 21px min(3.33vw,16px)}
+.hyeon .pp .title{display:block;text-align:left;font-size:calc(clamp(40px,14.64vw,72px)*var(--ts))}
+.hyeon .pp .title>span{display:block}
+.hyeon .pp .title .l1{white-space:nowrap}
+.hyeon .pp .title .l2{padding-left:.53em}
+.hyeon .pp .title small{display:inline-block;margin:0 0 0 .11em;font-size:.546em}
+.hyeon .mk{transform:rotate(-6deg)}
+.cast{margin:-14px -11.5px 0 0}
+.hero .lede{margin-top:-4px}
 </style>
 
 
@@ -755,9 +766,8 @@ function intro(){
  <div class="hero">
   <p class="kick"><span>사건 제${no}호 · 용두법원</span><span>${today().y}. ${today().m}. ${today().d}.</span></p>
   <div class="hyeon"><div class="mat"><div class="pp">
-   <span class="vt">사랑을 가리는 집</span>
    <span class="mk">${sealSVG('사랑','재판')}</span>
-   <h1 class="title">내가 더<br>사랑해<small>${heartIcon('#8a4b6d')}청구 소송</small></h1>
+   <h1 class="title"><span class="l1">내가 더</span><span class="l2">사랑해<small>청구 소송</small></span></h1>
   </div></div></div>
   <div class="cast">${['K','J','W'].map(k=>`<figure>${charSVG(k)}<figcaption><b>${STAFF[k].ch}</b>${STAFF[k].role}</figcaption></figure>`).join('')}</div>
   <div class="lede"><q>"내가 더 사랑해!"</q><q>"아니, 내가 더!"</q>끝나지 않는 이 유치한 다툼,<br><b>용두법원이 판결해 드립니다.</b></div>
