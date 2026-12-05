@@ -390,7 +390,7 @@ header .plq>span>span{font:23px/1 var(--logo);letter-spacing:.08em;color:var(--i
 
 
 /* r6: 현판 - 피그마에서 직접 고친 배치 (왼쪽 정렬 두 줄, 둘째 줄 들여쓰기, 청구 소송은 옆에 작게) */
-.hyeon .pp{display:block;min-height:0;padding:22px 14px 21px min(3.33vw,16px)}
+.hyeon .pp{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-height:0;padding:17px 14px 26px min(3.33vw,16px)}
 .hyeon .pp .title{display:block;text-align:left;font-size:calc(clamp(40px,14.64vw,72px)*var(--ts))}
 .hyeon .pp .title>span{display:block}
 .hyeon .pp .title .l1{white-space:nowrap}
@@ -399,6 +399,29 @@ header .plq>span>span{font:23px/1 var(--logo);letter-spacing:.08em;color:var(--i
 .hyeon .mk{transform:rotate(-6deg)}
 .cast{margin:-14px -11.5px 0 0}
 .hero .lede{margin-top:-4px}
+
+/* r7: 저울 강조 */
+.scalebox.fx{position:relative;overflow:hidden;background:radial-gradient(120% 80% at 50% 105%,#fbe3e7 0,rgba(251,227,231,0) 60%),var(--plq)!important;padding:16px 12px 18px!important}
+.scalebox .sk{margin:0 0 2px;text-align:center;font:var(--qw) 15px var(--head);color:var(--soft);letter-spacing:.04em}
+.scalebox .wv{margin:6px auto 0;width:max-content;max-width:100%;text-align:center;font:var(--qw) clamp(18px,5.4vw,22px)/1.35 var(--head);color:var(--ink);background:var(--paper);border:1.5px solid var(--ink);border-radius:999px;padding:7px 18px;box-shadow:3px 3px 0 var(--shade)}
+.scalebox .wv b{color:var(--a)}.scalebox .wv.b b{color:var(--b)}
+.scalebox .wv em{font-style:normal;background:linear-gradient(transparent 58%,#f6d77e 58%)}
+.scale .fxin,.scale .fxh,.scale .fxthud,.scale .fxrays{transform-box:fill-box;transform-origin:center}
+.scale .fxh{opacity:0}
+@media (prefers-reduced-motion:no-preference){
+ .scale .fxin{animation:fxpop .7s cubic-bezier(.2,1.6,.4,1) 2.35s both,fxpulse 2.6s ease-in-out 3.1s infinite}
+ .scale .fxrays{animation:fxspin 18s linear infinite}
+ .scale .fxh{animation:fxrise 2.6s ease-out infinite}
+ .scale .fxthud{animation:fxthud .6s ease-out 2.3s both}
+ .scalebox .wv{animation:fxwv .6s cubic-bezier(.2,1.6,.4,1) 2.6s both}
+}
+@media (prefers-reduced-motion:reduce){.scale .fxh{opacity:.9}.scale .fxthud{opacity:0}}
+@keyframes fxpop{0%{opacity:0;transform:scale(.2)}100%{opacity:1;transform:scale(1)}}
+@keyframes fxpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+@keyframes fxspin{to{transform:rotate(360deg)}}
+@keyframes fxrise{0%{opacity:0;transform:translateY(10px) scale(.6)}15%{opacity:1}70%{opacity:.9}100%{opacity:0;transform:translateY(-58px) scale(1)}}
+@keyframes fxthud{0%{opacity:0;transform:scale(.6)}30%{opacity:1}100%{opacity:0;transform:scale(1.25)}}
+@keyframes fxwv{0%{opacity:0;transform:translateY(8px) scale(.85)}100%{opacity:1;transform:none}}
 </style>
 
 
@@ -876,13 +899,24 @@ function triSVG(list){
  </svg>`;
 }
 
-function scaleSVG(nA,nB,tilt,kA,kB,aA,aB){
+function scaleSVG(nA,nB,tilt,kA,kB,aA,aB,fx){
  const ang=-tilt;
+ const heart=(x,y,sz,c,cl,st)=>`<path class="${cl}" style="${st||''}" transform="translate(${x},${y}) scale(${sz})" d="M0 4 C-6 -4 -14 2 -8 9 L0 16 L8 9 C14 2 6 -4 0 4Z" fill="${c}" stroke="#3a2d2a" stroke-width="${2/sz}" stroke-linejoin="round"/>`;
+ let glow='',front='';
+ if(fx){const rad=ang*Math.PI/180;
+  const spot=(x,big)=>{const dx=x-200,px=200+dx*Math.cos(rad),py=66+dx*Math.sin(rad)+40;
+   const rays=Array.from({length:14},(_,i)=>{const t=i/14*Math.PI*2,t2=t+Math.PI/14*.55;return `M0 0 L${(Math.cos(t)*150).toFixed(1)} ${(Math.sin(t)*150).toFixed(1)} L${(Math.cos(t2)*150).toFixed(1)} ${(Math.sin(t2)*150).toFixed(1)}Z`}).join(' ');
+   glow+=`<g class="fxg" transform="translate(${px.toFixed(1)},${py.toFixed(1)}) scale(${big?1:.7})"><g class="fxin"><g class="fxrays"><path d="${rays}" fill="url(#fxray)"/></g><circle r="78" fill="url(#fxglow)"/></g></g>`;
+   const hs=[[-50,20,.9,'#e8899a'],[50,10,1.1,'#d9b04f'],[-30,-14,1.2,'#b04c6a'],[62,44,.75,'#eeaab6'],[34,-22,.85,'#e8899a']];
+   front+=`<g transform="translate(${px.toFixed(1)},${(py-50).toFixed(1)})">${hs.map((h,i)=>heart(h[0],h[1],h[2],h[3],'fxh',`animation-delay:${(2.5+i*.45).toFixed(2)}s`)).join('')}</g>`;
+   if(big)front+=`<g transform="translate(${px.toFixed(1)},${(py+58).toFixed(1)})" class="fxthud"><path d="M-70 6 l-14 4 M-66 -6 l-16 -6 M70 6 l14 4 M66 -6 l16 -6" stroke="#3a2d2a" stroke-width="2.4" stroke-linecap="round"/></g>`};
+  if(fx.tie){spot(70,0);spot(330,0)}else spot(fx.winA?70:330,1)}
+ const FXDEF=fx?`<radialGradient id="fxglow"><stop offset="0" stop-color="#fff4c9" stop-opacity=".95"/><stop offset=".45" stop-color="#f7c9d1" stop-opacity=".7"/><stop offset="1" stop-color="#f7c9d1" stop-opacity="0"/></radialGradient><radialGradient id="fxray"><stop offset=".2" stop-color="#f2c45a" stop-opacity=".55"/><stop offset="1" stop-color="#f2c45a" stop-opacity="0"/></radialGradient>`:'';
  const pan=(x,name,col,k)=>`<g transform="translate(${x},0)"><path d="M0 0 L-42 78 M0 0 L42 78" stroke="#332a28" stroke-width="2.2" filter="url(#wob)"/>${k?`<svg x="-44" y="-36" width="88" height="110" viewBox="0 0 160 200">${charInner(k)}</svg>`:''}<g filter="url(#wob)"><path d="M-58 78 Q0 112 58 78 Z" fill="${col}" stroke="#332a28" stroke-width="2.6" stroke-linejoin="round"/></g><text x="0" y="138" text-anchor="middle" style="font-family:var(--head);font-weight:var(--qw)" font-size="22" fill="#332a28">${esc(name)}</text></g>`;
- return `<svg class="scale" viewBox="0 0 400 304" role="img" aria-label="사랑의 저울"><defs>${WOB}</defs>
+ return `<svg class="scale" viewBox="0 0 400 304" role="img" aria-label="사랑의 저울"><defs>${WOB}${FXDEF}</defs>${glow}
  <g filter="url(#wob)"><path d="M140 294 h120 l-12 -18 h-96z" fill="#5b3a26" stroke="#332a28" stroke-width="2.6" stroke-linejoin="round"/><rect x="195" y="66" width="10" height="210" rx="3" fill="#c9a24a" stroke="#332a28" stroke-width="2.6"/><circle cx="200" cy="58" r="10" fill="#70445b" stroke="#332a28" stroke-width="2.6"/></g>
  <g id="beam" style="transform-origin:200px 66px;transform:rotate(${ang}deg)"><g filter="url(#wob)"><rect x="56" y="61" width="288" height="10" rx="5" fill="#c9a24a" stroke="#332a28" stroke-width="2.6"/></g>
- <g transform="translate(0,66)"><g style="transform:rotate(${-ang}deg);transform-origin:70px 0">${pan(70,nA,'#e2b1b7',kA)}</g><g style="transform:rotate(${-ang}deg);transform-origin:330px 0">${pan(330,nB,'#b8c1cd',kB)}</g></g></g></svg>`;
+ <g transform="translate(0,66)"><g style="transform:rotate(${-ang}deg);transform-origin:70px 0">${pan(70,nA,'#e2b1b7',kA)}</g><g style="transform:rotate(${-ang}deg);transform-origin:330px 0">${pan(330,nB,'#b8c1cd',kB)}</g></g></g>${front}</svg>`;
 }
 
 const TIP={
@@ -1102,11 +1136,8 @@ function result(){
  const same=Q.filter((_,i)=>A.a[i]===B.a[i]).length;
  sendStats(A,B,{kA,kB,cA,cB,sA,sB});
  app.innerHTML=`
- <div class="sharetop"><div id="storyBox" class="thumb"><p class="muted" style="font-size:12px">판결문을 쓰는 중이에요...</p></div>
- <div><b class="st">판결문이 나왔어요!</b><p>인스타 스토리 크기 이미지예요. 저장해서 자랑해보세요.</p>
- <div class="row"><button class="btn" id="saveImg" hidden>판결문 이미지 저장</button></div><p class="note" id="smsg">이미지를 길게 눌러 저장할 수도 있어요.</p></div></div>
  <div class="ruling">
-  <div class="doc scalebox" style="padding:12px">${scaleSVG(A.name,B.name,tilt,mA,mB,A.acc,B.acc)}</div>
+  <div class="doc scalebox fx" style="padding:12px"><p class="sk">사랑의 무게를 달아봤어요</p>${scaleSVG(A.name,B.name,tilt,mA,mB,A.acc,B.acc,{winA,tie})}<p class="wv ${tie?'':(winA?'a':'b')}">${tie?'두 사람 마음의 무게가 <em>똑같아요!</em>':`<b>${esc(W.name)}</b>의 마음이 <em>${pct.toFixed(1)}% 더 무거워요!</em>`}</p></div>
   <div class="doc">
    <div class="emb"><span class="no">사건 제${caseNo().slice(-4)}호</span>${plq('용두법원',18)}<span class="no">${dateK}</span></div>
    <h1 class="jt">사랑 판결문</h1>
@@ -1123,6 +1154,9 @@ function result(){
    <div class="row" style="justify-content:flex-end"><button class="btn sm" id="redo">재심 청구</button></div>
   </div>
  </div>
+ <div class="sharetop"><div id="storyBox" class="thumb"><p class="muted" style="font-size:12px">판결문을 쓰는 중이에요...</p></div>
+ <div><b class="st">판결문이 나왔어요!</b><p>인스타 스토리 크기 이미지예요. 저장해서 자랑해보세요.</p>
+ <div class="row"><button class="btn" id="saveImg" hidden>판결문 이미지 저장</button></div><p class="note" id="smsg">이미지를 길게 눌러 저장할 수도 있어요.</p></div></div>
  <section><div class="sh"><span class="n">제1장</span><h2>사랑 유형 감정서</h2></div><div class="grid2">${typeCard(A.name,A.a,'',A.acc,'')}${typeCard(B.name,B.a,'b',B.acc,'')}</div>
  <p class="rare">${rr.html}<br><span class="note">이 판결은 이름 없이 익명 통계로만 모여요.</span></p></section>
  <section><div class="sh"><span class="n">제2장</span><h2>사랑 모양 비교</h2></div><div class="doc"><div class="tri">${triSVG([{r:rA,c:'var(--a)'},{r:rB,c:'var(--b)'}])}
