@@ -7,6 +7,13 @@
 <meta property="og:title" content="용두법원 · 내가 더 사랑해">
 <meta property="og:description" content="둘이 따로 진술하고, 판결은 같이 받아요.">
 <meta name="theme-color" content="#faf4ea">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yongdutable.github.io/love-court/">
+<meta property="og:image" content="https://yongdutable.github.io/love-court/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script>(function(){var d=document.documentElement,w=innerWidth;d.style.setProperty('--vh0',innerHeight+'px');addEventListener('resize',function(){if(Math.abs(innerWidth-w)>40){w=innerWidth;d.style.setProperty('--vh0',innerHeight+'px')}})})()</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%235b3a26'/%3E%3Crect x='4' y='4' width='24' height='24' fill='%23f0b2c0'/%3E%3Crect x='7' y='7' width='18' height='18' fill='%23fffaf0'/%3E%3Cpath d='M16 13 C13 9 9 12 12 16 L16 20 L20 16 C23 12 19 9 16 13Z' fill='%238a2a35'/%3E%3C/svg%3E">
 <title>용두법원</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -241,7 +248,7 @@ summary{font:var(--qw) 17px var(--head);cursor:pointer}
 .scroll{overflow-x:auto}
 /* 입장: 월넛 양개문 */
 #doors{position:fixed;inset:0;z-index:60;cursor:pointer;overflow:hidden;background:#efe6d6 radial-gradient(ellipse at 50% 42%,#f8f2e8 0,#efe6d6 55%,#e2d5c0 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:12px 0 calc(14px + env(safe-area-inset-bottom,0px));-webkit-tap-highlight-color:transparent}
-#doors .stage{position:relative;flex:none;height:min(calc(100dvh - 74px),calc(100vw*1000/550),1100px);aspect-ratio:550/1000;filter:drop-shadow(0 22px 30px rgba(60,32,14,.38));transition:transform 1.5s cubic-bezier(.5,.05,.25,1)}
+#doors .stage{position:relative;flex:none;height:min(calc(var(--vh0,100dvh) - 74px),calc(min(100vw,440px)*1000/550),800px);aspect-ratio:550/1000;filter:drop-shadow(0 22px 30px rgba(60,32,14,.38));transition:transform 1.5s cubic-bezier(.5,.05,.25,1)}
 #doors .frame{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #doors .opening{position:absolute;left:7.2727%;right:7.2727%;top:15%;bottom:1.5%;display:flex;perspective:1500px;background:radial-gradient(ellipse at 50% 40%,#fffaf0 0,#f6e7c9 45%,#d8bb8c 100%)}
 #doors .dr{flex:1;position:relative;transform-style:preserve-3d;transition:transform 1.3s cubic-bezier(.6,.04,.25,1)}
@@ -422,6 +429,56 @@ header .plq>span>span{font:23px/1 var(--logo);letter-spacing:.08em;color:var(--i
 @keyframes fxrise{0%{opacity:0;transform:translateY(10px) scale(.6)}15%{opacity:1}70%{opacity:.9}100%{opacity:0;transform:translateY(-58px) scale(1)}}
 @keyframes fxthud{0%{opacity:0;transform:scale(.6)}30%{opacity:1}100%{opacity:0;transform:scale(1.25)}}
 @keyframes fxwv{0%{opacity:0;transform:translateY(8px) scale(.85)}100%{opacity:1;transform:none}}
+
+/* r9 */
+html:not(.ready) body{background:#efe6d6}
+html:not(.ready) body>*:not(#doors){visibility:hidden}
+.col{max-width:440px}
+header .in{max-width:440px}
+.how{padding:16px 0 18px}
+.how h2{margin:0 0 12px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.steps li{display:grid;grid-template-columns:46px minmax(0,1fr);gap:12px;align-items:center;position:relative;padding:0 0 16px}
+.steps li:not(.last)::before{content:"";position:absolute;left:22px;top:46px;bottom:2px;border-left:2px dashed var(--hair)}
+.steps .si{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--ink);background:var(--paper);display:grid;place-items:center;color:var(--burg)}
+.steps .last .si{background:var(--ink);color:var(--pink)}
+.steps .si svg{width:26px;height:26px}
+.steps b{display:block;font:var(--qw) 17px/1.3 var(--head);font-weight:400}
+.steps span{display:block;font-size:14px;line-height:1.5;color:var(--soft)}
+.steps em{font-style:normal;color:var(--ink);font-weight:600}
+.steps li.last{padding-bottom:0}
+.cmp{display:grid;gap:6px}
+.cmp .cl{font:13.5px var(--sans);font-weight:700;color:var(--ink);margin:6px 0 0;letter-spacing:.02em}
+.cmp .cl:first-child{margin-top:0}
+.cmp .r,.cmp .g{display:grid;gap:5px;padding:10px 12px;border-radius:3px;background:var(--a2)}
+.cmp .b{background:var(--b2)}
+.cmp .ab{background:var(--yel2)}
+.cmp .wh{font:var(--qw) 14px/19px var(--head);color:var(--a)}
+.cmp .b .wh{color:var(--b)}
+.cmp .ab .wh{color:var(--ink)}
+.cmp .ans{font-size:14px}
+.cmp .gt{font-size:14px;line-height:21px}
+.cmp .g.hit b{color:#2f7a4c}.cmp .g.miss b{color:var(--seal)}
+.cmp .gt small{display:block;font-size:12.5px;line-height:1.45;color:var(--soft)}
+.cmp .gt small i{font-style:normal;font-weight:700;color:var(--ink)}
+
+.issues{gap:10px}
+.issues li{padding:0}
+.issues details{border:0;padding:0;margin:0;background:none}
+.issues summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"q q" "st chev";row-gap:8px;align-items:center;padding:14px 16px;-webkit-tap-highlight-color:transparent}
+.issues summary::-webkit-details-marker{display:none}
+.issues summary .q{grid-area:q;margin:0;font-size:17px}
+.issues summary .st{grid-area:st;justify-self:start;font:12px var(--sans);font-weight:700;padding:3px 10px;border-radius:999px}
+.issues .st.diff{background:var(--a2);color:var(--burg);border:1px solid var(--burg)}
+.issues .st.same{background:var(--yel2);color:var(--ink);border:1px solid var(--ink)}
+.issues .chev{grid-area:chev;display:flex;align-items:center;gap:4px;font:12px var(--sans);color:var(--soft)}
+.issues .chev::before{content:"자세히 보기"}
+.issues .chev::after{content:"";width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s}
+.issues details[open] .chev::before{content:"접기"}
+.issues details[open] .chev::after{transform:rotate(-135deg) translateY(-1px)}
+.issues details[open] summary{border-bottom:1px dashed var(--line,#d8cbb8)}
+.issues .body{padding:14px 16px 16px}
+.issues .body .p{margin-top:12px}
 </style>
 
 
@@ -644,6 +701,7 @@ const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return 
 const fresh={v:2,view:'intro',me:'',you:'',acc:2,i:0,step:0,a:[],p:[],pending:null,partner:null,ret:'intro'};
 let S=ls.get('love-state2')||{...fresh};
 if(S.v!==2)S={...fresh};
+try{if(S.view==='result'&&!sessionStorage.getItem('yc-in'))S={...fresh};sessionStorage.setItem('yc-in','1')}catch(e){}
 const save=()=>ls.set('love-state2',S);
 const today=()=>{const t=new Date();return {y:t.getFullYear(),m:t.getMonth()+1,d:t.getDate()}};
 const caseNo=()=>{const t=today();return `${t.y}사랑${String(t.m).padStart(2,'0')}${String(t.d).padStart(2,'0')}`};
@@ -793,13 +851,15 @@ function intro(){
    <h1 class="title"><span class="l1">내가 더</span><span class="l2">사랑해<small>청구 소송</small></span></h1>
   </div></div></div>
   <div class="cast">${['K','J','W'].map(k=>`<figure>${charSVG(k)}<figcaption><b>${STAFF[k].ch}</b>${STAFF[k].role}</figcaption></figure>`).join('')}</div>
-  <div class="lede"><q>"내가 더 사랑해!"</q><q>"아니, 내가 더!"</q>끝나지 않는 이 유치한 다툼,<br><b>용두법원이 판결해 드립니다.</b></div>
+  <div class="lede"><q>"내가 더 사랑해!"</q><q>"아니, 내가 더!"</q><b>용두법원이 판결해 드립니다.</b></div>
  </div>
  <div class="how">
-  <h2>12개의 상황, 두 사람의 진술</h2>
-  <p>상황마다 내 마음을 고르고, 상대의 마음도 예상해 보세요.</p>
-  <div class="flow"><div><i>①</i><b>내 마음</b><small>나라면?</small></div><span>→</span><div><i>②</i><b>상대 마음</b><small>예상하기</small></div><span>→</span><div><i>③</i><b>최종 선고</b><small>판결 받기</small></div></div>
-  <p class="verdict-tease">누가 더 사랑하는지, 어떤 사랑을 하는지.<br><b>사랑의 진실, 용두법원이 밝힙니다.</b></p>
+  <h2>이렇게 진행돼요</h2>
+  <ol class="steps">
+   <li><span class="si"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 26 L8 19 L21 6 L26 11 L13 24 Z M18 9 L23 14" /></svg></span><div><b>1. 나 먼저 진술</b><span>12개 상황마다 <em>내 답</em>을 고르고, <em>상대 답</em>도 예상해요</span></div></li>
+   <li><span class="si"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="11" height="19" rx="2"/><path d="M8 21h3"/><path d="M19 13 h9 m-3 -3 l3 3 l-3 3"/><path d="M28 21 h-9 m3 -3 l-3 3 l3 3"/></svg></span><div><b>2. 상대 차례</b><span><em>링크</em>를 보내거나, 같이 있으면 <em>폰을 넘겨요</em></span></div></li>
+   <li class="last"><span class="si"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 5 V27 M10 27 h12 M6 9 H26"/><path d="M6 9 L2 18 h8 Z M26 9 L22 18 h8 Z"/></svg></span><div><b>3. 판결 선고</b><span>두 사람 답이 모이면 <em>누가 더 사랑하는지</em> 나와요</span></div></li>
+  </ol>
  </div>
  <div class="sec-h"><h2>소장 접수</h2><span>이름만 쓰면 시작돼요</span></div>
  <div class="doc">
@@ -813,7 +873,7 @@ function intro(){
     <div class="k">청구 취지</div><div class="v"><span class="claim">누가 더 사랑하는지<br>확실하게 가려주세요.</span></div>
    </div>
    <div class="row" style="margin-top:20px"><button class="btn" style="flex:1">접수하기</button>${S.a.length===N?'<button type="button" class="btn ghost" id="back">내 판결 보기</button>':''}</div>
-   <p class="note" style="margin:12px 0 0">유리한 답도 불리한 답도 없어요. 모든 선택지는 같은 무게(3점)의 증거예요. 이름은 빼고 결과만 익명 통계로 모여요.</p>
+   <p class="note" style="margin:12px 0 0">정답은 없어요. 이름은 빼고 결과만 익명 통계로 모여요.</p>
   </form>
  </div></div>`;
  $('#f').onsubmit=e=>{e.preventDefault();const me=$('#me').value.trim().replace(/[:：]/g,''),you=$('#you').value.trim().replace(/[:：]/g,'');if(!me||!you)return;Object.assign(S,{view:'play',me,you,i:0,step:0,a:[],p:[]});render()};
@@ -1001,6 +1061,11 @@ const scaleImg=(tilt,kA,kB,aA,aB)=>new Promise(res=>{
 
 /* ---------- 판결 선고 ---------- */
 const ANS=(q,k)=>`<div class="ans"><i>${'가나다라'[k]}</i><span>${esc(q.o[k][0])}</span></div>`;
+function cmpBox(q,A,B,aA,aB,gA,gB){
+ const row=(t,c,k)=>`<div class="r ${c}"><span class="wh">${t}</span>${ANS(q,k)}</div>`;
+ const gr=(P,O,c,real,g)=>`<div class="g ${c} ${real===g?'hit':'miss'}"><span class="wh">${J(P.name,'이','가')} 예상한 ${esc(O.name)}의 답</span><span class="gt">${real===g?`<b>맞혔어요 ✓</b> ${J(O.name,'이','가')} 뭘 고를지 정확히 알았어요`:`<b>틀렸어요</b> ${J(O.name,'이','가')} 이걸 고를 줄 알았대요<small><i>${'가나다라'[g]}</i> ${esc(q.o[g][0])}</small>`}</span></div>`;
+ return `<div class="cmp"><div class="cl">이 상황, 각자 어떻게 하겠대요?</div>${aA===aB?row('둘 다 똑같이 이걸 골랐어요','ab',aA):row(J(A.name,'은','는')+' 이렇게 하겠대요','a',aA)+row(J(B.name,'은','는')+' 이렇게 하겠대요','b',aB)}
+ <div class="cl">상대가 뭘 고를지 맞혔을까?</div>${gr(A,B,'a',aB,gA)}${gr(B,A,'b',aA,gB)}</div>`}
 function side(q,P,O,cls,mine,guess){const hit=mine===guess;
  return `<div class="side ${cls}"><div class="who">${esc(P.name)}의 답</div>${ANS(q,mine)}
  <div class="guess ${hit?'hit':'miss'}"><div class="gl">${esc(O.name)}의 예상 <b>${hit?'✓ 맞힘':'✗ 빗나감'}</b></div>${hit?'':ANS(q,guess)}</div></div>`}
@@ -1129,9 +1194,9 @@ function result(){
  const td=today(),dateK=`${td.y}. ${td.m}. ${td.d}.`;
  const talks=Q.map((q,i)=>({q,i,same:A.a[i]===B.a[i],mA:A.p[i]!==B.a[i],mB:B.p[i]!==A.a[i]})).sort((x,y)=>(y.mA+y.mB+!y.same)-(x.mA+x.mB+!x.same));
  const hot=talks.filter(x=>!x.same||x.mA||x.mB),calm=talks.filter(x=>x.same&&!x.mA&&!x.mB);
- const issueLi=x=>`<li><div class="q">${esc(x.q.s)}${x.same?'<span class="tag">같은 답</span>':'<span class="tag">답이 달라요</span>'}</div>
-  <div class="pair">${side(x.q,A,B,'a',A.a[x.i],B.p[x.i])}${side(x.q,B,A,'b',B.a[x.i],A.p[x.i])}</div>
-  <p class="p">${esc(x.q.p)}</p></li>`;
+ const issueLi=x=>`<li><details><summary><div class="q">${esc(x.q.s)}</div><span class="st ${x.same?'same':'diff'}">${x.same?'같은 답':'답이 달라요'}</span><span class="chev" aria-hidden="true"></span></summary>
+  <div class="body">${cmpBox(x.q,A,B,A.a[x.i],B.a[x.i],A.p[x.i],B.p[x.i])}
+  <p class="p">${esc(x.q.p)}</p></div></details></li>`;
  const kA=typeKey(rA),kB=typeKey(rB),rr=rareInfo(kA,kB),mA=perKey(A.a),mB=perKey(B.a);
  const same=Q.filter((_,i)=>A.a[i]===B.a[i]).length;
  sendStats(A,B,{kA,kB,cA,cB,sA,sB});
@@ -1170,7 +1235,7 @@ function result(){
  <div class="doc">
  <div class="jury">${['K','J','W'].map(k=>charSVG(k)).join('')}</div><p style="text-align:center;margin:4px 0 16px" class="hand">법원 친구들이 모두 모여, 본 법원은 ${PER[mA].n}${wa(PER[mA].n)} ${PER[mB].n}에게 다음과 같이 화해를 권고한다</p>
  <ol class="terms">${tipsFor(rA,rB,cA,cB,A,B).map(t=>`<li><h3>${t.h}</h3><p>${t.b}</p></li>`).join('')}</ol></div></section>
- <details class="more gal"><summary>사랑 캐릭터 도감 보기 (15명)</summary><p class="note" style="margin:10px 0 0">세 가지 사랑 요소(스턴버그의 사랑의 삼각형) 중 가장 큰 것 3가지 × 사랑하는 방식 5가지(존 리의 사랑 스타일) = 15명이에요. 두 사람의 캐릭터에는 노란 표시가 있어요.</p>${['I','P','C'].map(c=>`<h4 class="dexh">${COMPX[c].n}이 가장 큰 사랑 <span>${COMPX[c].d}</span></h4><div class="dex">${Object.keys(STY).map(st=>{const k=c+'-'+st,p=PER[k];return `<figure class="${k===mA||k===mB?'me':''}">${charSVG(k)}<figcaption><b>${p.n}</b><span>${STY[st].k}</span><p>${p.tag}</p></figcaption></figure>`}).join('')}</div>`).join('')}</details>
+ <details class="more gal"><summary>사랑 캐릭터 도감 보기 (15명)</summary><p class="note" style="margin:10px 0 0">가장 큰 사랑 3가지 × 사랑하는 방식 5가지 = 15명이에요. 두 사람의 캐릭터는 분홍색으로 표시돼 있어요.</p>${['I','P','C'].map(c=>`<h4 class="dexh">${COMPX[c].n}이 가장 큰 사랑 <span>${COMPX[c].d}</span></h4><div class="dex">${Object.keys(STY).map(st=>{const k=c+'-'+st,p=PER[k];return `<figure class="${k===mA||k===mB?'me':''}">${charSVG(k)}<figcaption><b>${p.n}</b><span>${STY[st].k}</span><p>${p.tag}</p></figcaption></figure>`}).join('')}</div>`).join('')}</details>
 `;
  $('#redo').onclick=()=>{S={...fresh,me:S.me,you:S.you,acc:S.acc};render()};
  storyBlob=null;
@@ -1187,7 +1252,7 @@ function result(){
  }).catch(()=>{const box=$('#storyBox');if(box)box.innerHTML='<p class="muted">이미지를 만들지 못했어요. 화면을 캡처해 공유해주세요.</p>'});
 }
 
-const route=()=>location.hash==='#stats'?statsView():render();
+const route=()=>{location.hash==='#stats'?statsView():render();document.documentElement.classList.add('ready')};
 window.addEventListener('hashchange',route);
 prefetchLive();
 roomJoin().finally(route);
