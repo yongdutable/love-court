@@ -513,7 +513,7 @@ const TYPES={
  C:{n:'약속형 사랑',ch:'자물쇠',orig:'Empty love 중심 (이름과 달리 든든해요)',d:'말보다 행동, 한번 정하면 끝까지 지켜요.',t:'마음을 말로 표현해주면 상대가 훨씬 잘 알아채요.'}
 };
 /* 선택지: [문장, {I,P,C}, 스타일, 근거] — 합계는 모두 3점 */
-const Q=[
+const Q_V1=[
  {s:'둘이 밖에 있는데 갑자기 비가 쏟아져요. 우산은 하나뿐이에요.',o:[
   ['같이 쓰고 어깨 좀 젖는 건 신경 안 쓰고, 수다 떨면서 걷는다',{I:2,C:1},'St',''],
   ['"그칠 때까지만" 하고 근처 카페에 들어가 생각지 못한 데이트를 한다',{P:2,I:1},'Er',''],
@@ -587,6 +587,82 @@ const Q=[
   ['"늘 고마워, 내가 더 잘할게"',{C:2,I:1},'Ag','']],
   p:'이 질문, 지금 진짜로 서로에게 한 마디씩 해보기.'}
 ];
+const Q_V2=[
+ {s:'둘 다 쉬는 주말인데, 아무 계획이 없어요.',o:[
+  ['집에서 뒹굴면서 밀린 드라마나 예능을 같이 본다',{I:2,C:1},'St',''],
+  ['즉흥으로 안 가본 동네나 맛집에 가본다',{P:2,I:1},'Er',''],
+  ['상대가 가보고 싶다던 곳을 기억해 뒀다가 거기 가자고 한다',{C:2,I:1},'Ag',''],
+  ['밀린 볼일을 같이 해치우고, 남은 시간에 쉰다',{I:2,C:1},'Pr','']],
+  p:'계획 없는 주말에 각자 제일 하고 싶은 걸 동시에 말해보기.'},
+ {s:'둘만의 기념일이 다가와요.',o:[
+  ['그동안 있었던 일을 떠올리며 편지나 긴 메시지를 쓴다',{I:2,P:1},'St',''],
+  ['평소엔 잘 안 가는 특별한 곳을 미리 예약해 둔다',{P:2,I:1},'Er',''],
+  ['오래 같이 쓸 물건을 사거나 다음 여행을 예약한다',{C:2,P:1},'Pr',''],
+  ['거창한 건 없이, 둘이 좋아하는 음식 먹으면서 편하게 보낸다',{I:2,P:1},'St','']],
+  p:'지금까지 보낸 기념일 중 가장 기억에 남는 하루를 하나씩 말해보기.'},
+ {s:'상대가 일 때문에 속상한 일을 겪었대요.',o:[
+  ['끝까지 들어주고 "그랬구나, 많이 속상했겠다" 하고 공감해준다',{I:3},'St',''],
+  ['"오늘은 맛있는 거 먹자!" 하고 좋아하는 메뉴로 기분을 풀어준다',{P:2,I:1},'Er',''],
+  ['"누가 그랬어?" 하며 같이 화내주고, 무조건 상대 편을 들어준다',{C:2,I:1},'Ag',''],
+  ['상황을 같이 정리해보고, 다음엔 어떻게 할지 방법을 찾는다',{C:2,I:1},'Pr','']],
+  p:'힘들 때 듣고 싶은 말과 실제로 들은 말이 같았는지 얘기해보기.'},
+ {s:'같이 떡볶이를 먹는데, 떡 몇 개랑 마지막 어묵 한 조각이 남았어요.',o:[
+  ['말없이 어묵을 상대 앞접시에 놓아준다',{C:2,I:1},'Ag',''],
+  ['"가위바위보로 정하자!" 하고 장난을 건다',{P:2,I:1},'Er',''],
+  ['상대가 어묵보다 떡을 좋아하는 걸 아니까, 어묵은 내가 먹고 떡을 밀어준다',{I:2,C:1},'St',''],
+  ['어묵을 반으로 잘라서 사이좋게 나눠 먹는다',{I:2,C:1},'Pr','']],
+  p:'서로의 진짜 최애 메뉴를 동시에 외쳐보기.'},
+ {s:'상대가 친구들이랑 늦게까지 놀고 있어요.',o:[
+  ['"재밌게 놀아!" 하고, 나는 나대로 내 시간을 보낸다',{C:2,I:1},'Pr',''],
+  ['늦었으니까 갈 때 연락 달라고 하고, 택시 탔는지 확인한다',{I:2,C:1},'Ag',''],
+  ['"재밌어? 나도 보고 싶다" 하고 내 사진을 한 장 보낸다',{P:2,I:1},'Er',''],
+  ['괜히 신경 쓰여서 "언제 끝나?" 하고 몇 번 묻는다',{P:2,C:1},'Ma','']],
+  p:'친구 만날 때 연락은 어느 정도가 서로 편한지 정해보기.'},
+ {s:'둘 다 바쁜 한 주, 겨우 하루 저녁이 비었어요.',o:[
+  ['집에서 밥 해 먹거나 배달시켜 놓고, 밀린 얘기를 한다',{I:2,C:1},'St',''],
+  ['예쁘게 차려입고 분위기 좋은 곳에 간다',{P:3},'Er',''],
+  ['둘 다 지쳤으니까 오늘은 일찍 쉬고, 주말에 제대로 놀자고 한다',{P:2,C:1},'Pr',''],
+  ['상대한테 오늘 뭐 하고 싶은지 물어보고, 그걸 한다',{C:2,I:1},'Ag','']],
+  p:'바쁠 때 서로에게 가장 힘이 되는 저녁이 뭔지 말해보기.'},
+ {s:'쉬는 날인데, 상대가 몸살이 나서 하루 종일 앓고 있어요.',o:[
+  ['옆에 붙어서 "어디가 제일 아파?" 하고 살피며 같이 있어준다',{I:2,C:1},'St',''],
+  ['푹 자게 두고, 그동안 죽이랑 약을 사다 놓는다',{C:2,P:1},'Ag',''],
+  ['증상을 찾아보고, 심하면 병원에 같이 가자고 한다',{I:2,C:1},'Pr',''],
+  ['걱정돼서 자는 동안에도 몇 번씩 들여다보고 이마를 짚어본다',{P:2,C:1},'Ma','']],
+  p:'아플 때 서로 제일 받고 싶은 챙김이 뭔지 말해보기.'},
+ {s:'사소한 일로 말다툼을 했어요. 둘 다 조금씩 잘못했어요.',o:[
+  ['그 자리에서 바로 서로 뭐가 서운했는지 얘기하고 푼다',{I:2,C:1},'St',''],
+  ['"그만하자" 하고 장난을 걸거나 안아주면서 자연스럽게 푼다',{P:2,I:1},'Er',''],
+  ['내 잘못부터 먼저 사과한다',{C:2,I:1},'Ag',''],
+  ['일단 시간을 두고 생각을 정리한 뒤에, 차분하게 서로 잘못을 얘기해보자고 한다',{C:2,I:1},'Pr','']],
+  p:'싸운 뒤 마음이 풀리는 방법이 서로 같은지 얘기해보기.'},
+ {s:'상대가 10년 뒤 얘기를 꺼냈어요.',o:[
+  ['"그때도 우리 지금처럼 같이 있는 거지?" 하고 괜히 한 번 더 확인한다',{P:2,C:1},'Ma',''],
+  ['"10년 뒤에도 지금처럼 투닥거리면서 재밌게 살 것 같은데?" 하고 웃는다',{P:2,C:1},'Er',''],
+  ['살 곳, 모을 돈, 일까지 같이 현실적으로 얘기해본다',{C:2,I:1},'Pr',''],
+  ['"뭘 하든 네가 하고 싶은 거 해, 내가 옆에서 도울게"',{C:2,I:1},'Ag','']],
+  p:'10년 뒤 우리 모습, 각자 한 장면씩 그려 말해보기.'},
+ {s:'상대 생일 선물을 고르는 중이에요.',o:[
+  ['예전에 지나가듯 말했던 작은 물건을 기억해 뒀다가 산다',{I:2,C:1},'St',''],
+  ['짧은 여행이나 특별한 하루를 깜짝으로 준비한다',{P:2,I:1},'Er',''],
+  ['예산을 조금 넘더라도 오래 쓸 좋은 물건을 산다',{C:2,I:1},'Ag',''],
+  ['갖고 싶은 걸 대놓고 물어보고, 딱 그걸 선물한다',{C:2,I:1},'Pr','']],
+  p:'지금까지 받은 선물 중 최고를 서로 맞혀보기.'},
+ {s:'상대가 오늘 많이 바쁜지, 하루 종일 연락이 거의 없어요.',o:[
+  ['저녁에 "오늘 많이 바빴어?" 하고 하루 얘기를 들어준다',{I:2,C:1},'St',''],
+  ['"바쁜 와중에도 네 생각 났어" 하고 메시지 하나 남겨 둔다',{P:2,I:1},'Er',''],
+  ['바쁜 날도 있지, 나도 내 할 일 하면서 연락 올 때까지 기다린다',{C:2,I:1},'Pr',''],
+  ['답장 왔나 싶어서 자꾸 폰을 확인하게 된다',{P:2,C:1},'Ma','']],
+  p:'연락이 뜸한 날 각자 어떤 기분이 드는지 솔직하게 말해보기.'},
+ {s:'상대에게 딱 한 마디만 할 수 있다면?',o:[
+  ['"너랑 있으면 제일 편해"',{I:3},'St',''],
+  ['"아직도 너 보면 설레"',{P:3},'Er',''],
+  ['"앞으로도 계속 옆에 있을게"',{C:3},'Pr',''],
+  ['"늘 고마워, 내가 더 잘할게"',{C:2,I:1},'Ag','']],
+  p:'이 질문, 지금 진짜로 서로에게 한 마디씩 해보기.'}
+];
+const QS={1:Q_V1,2:Q_V2};
+let Q=Q_V2;
 const N=Q.length, T=36, AL='ABCDEFGHJKLMNPQR';
 
 /* ---------- 캐릭터: 엉뚱한 인형옷을 입은 용두법원 사람들 (손으로 그린 검은 선 + 평면 색면) ---------- */
@@ -725,7 +801,7 @@ const balance=r=>(r.I*r.P+r.P*r.C+r.C*r.I)/(T*T/3);
 const lovemap=(myPred,theirAns)=>myPred.filter((x,i)=>x===theirAns[i]).length;
 
 function tiltBeam(){const bm=document.querySelector('.scalebox #beam');if(!bm||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const els=[bm,...bm.querySelectorAll(':scope>g>g[style]')],to=els.map(e=>e.style.transform);els.forEach(e=>{e.style.transition='none';e.style.transform='rotate(0deg)'});bm.getBoundingClientRect();setTimeout(()=>els.forEach((e,i)=>{e.style.transition='transform 1.6s cubic-bezier(.45,0,.2,1.25)';e.style.transform=to[i]}),900)}
-function render(){clearInterval(roomTimer);if(location.hash.startsWith('#r=')&&S.view!=='result')try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}const V={intro,play,done,result};if(!V[S.view])S.view=S.partner?'result':'intro';save();V[S.view]();window.scrollTo(0,0);tiltBeam()}
+function render(){clearInterval(roomTimer);Q=QS[QSET];if(location.hash.startsWith('#r=')&&S.view!=='result')try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}const V={intro,play,done,result};if(!V[S.view])S.view=S.partner?'result':'intro';save();V[S.view]();window.scrollTo(0,0);tiltBeam()}
 $('#home').onclick=()=>{if(location.hash)history.replaceState(null,'',location.pathname+location.search);S.view='intro';render()};
 
 /* ---------- 입장 화면: 조각 몰딩 월넛 양개문 ---------- */
@@ -1181,16 +1257,17 @@ async function statsView(){
 }
 
 /* ---------- 판결 링크: 결과를 주소(#r=) 안에만 담아 언제든 다시 열기. 서버 저장 없음 ---------- */
-const QSET=1;
+const QSET=2;
 const lkEnc=c=>encodeURIComponent(c).replace(/\./g,'%2E');
 const SITE=/github\.io$/.test(location.hostname)?location.origin+location.pathname:'https://yongdutable.github.io/love-court/';
-function verdictLink(A,B,t){return SITE+'#r='+QSET+'.'+String(t.y%100).padStart(2,'0')+String(t.m).padStart(2,'0')+String(t.d).padStart(2,'0')+'.'+lkEnc(encode(A.name,A.a,A.p,A.acc))+'.'+lkEnc(encode(B.name,B.a,B.p,B.acc))}
+function verdictLink(A,B,t,v=QSET){return SITE+'#r='+v+'.'+String(t.y%100).padStart(2,'0')+String(t.m).padStart(2,'0')+String(t.d).padStart(2,'0')+'.'+lkEnc(encode(A.name,A.a,A.p,A.acc))+'.'+lkEnc(encode(B.name,B.a,B.p,B.acc))}
 function readLink(){
  const m=location.hash.match(/^#r=(\d+)\.(\d\d)(\d\d)(\d\d)\.([^.]+)\.([^.]+)$/);if(!m)return null;
- if(+m[1]!==QSET)return {old:1};
+ if(!QS[+m[1]])return {old:1};
+ Q=QS[+m[1]];
  let A=null,B=null;try{A=decode(decodeURIComponent(m[5]));B=decode(decodeURIComponent(m[6]))}catch(e){}
  if(!A||!B)return {bad:1};
- return {A,B,t:{y:2000+ +m[2],m:+m[3],d:+m[4]}};
+ return {A,B,v:+m[1],t:{y:2000+ +m[2],m:+m[3],d:+m[4]}};
 }
 function linkView(){
  const L=readLink();
@@ -1213,7 +1290,7 @@ function result(LK){
  const d=Math.abs(sA-sB),tie=d<.05,winA=sA>sB,W=winA?A:B,L=winA?B:A;
  const pct=tie?0:d/Math.min(sA,sB)*100;
  const tilt=tie?0:Math.max(-14,Math.min(14,(sA-sB)*.8));
- const td=LK?LK.t:today(),dateK=`${td.y}. ${td.m}. ${td.d}.`,cno=caseNo(td),link=verdictLink(A,B,td);
+ const td=LK?LK.t:today(),dateK=`${td.y}. ${td.m}. ${td.d}.`,cno=caseNo(td),link=verdictLink(A,B,td,LK?LK.v:QSET);
  if(!LK)try{history.replaceState(null,'',location.pathname+location.search+link.slice(link.indexOf('#')))}catch(e){}
  const talks=Q.map((q,i)=>({q,i,same:A.a[i]===B.a[i],mA:A.p[i]!==B.a[i],mB:B.p[i]!==A.a[i]})).sort((x,y)=>(y.mA+y.mB+!y.same)-(x.mA+x.mB+!x.same));
  const hot=talks.filter(x=>!x.same||x.mA||x.mB),calm=talks.filter(x=>x.same&&!x.mA&&!x.mB);
