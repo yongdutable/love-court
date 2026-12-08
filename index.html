@@ -284,6 +284,8 @@ button{-webkit-tap-highlight-color:transparent}
 .sharetop .thumb img{width:92px;display:block;border:1px solid var(--ink)}
 .sharetop .thumb .muted{font-size:12px}
 .sharetop .btn{font-size:16px;padding:12px 18px;min-height:46px}
+.linkbox{background:var(--paper);border:1.5px solid var(--ink);border-radius:3px;padding:14px 16px;margin:-6px 0 22px;box-shadow:5px 5px 0 var(--shade)}.linkbox .st{font:20px/1.2 var(--disp)}.linkbox p{margin:4px 0 10px;font-size:14px}.linkbox .note{margin:8px 0 0}
+.lkbar{margin:0 0 12px;text-align:center;font-size:14px;color:var(--soft)}
 .sharetop .st{font:22px/1.2 var(--disp)}.sharetop p{margin:2px 0 8px;font-size:14px}.sharetop .note{margin:6px 0 0}
 .why{margin-top:14px}.why .fine{text-align:center;margin:8px 0 0;font-size:12.5px;color:var(--soft)}
 .more{margin-top:12px}.more .issues{margin-top:12px}
@@ -512,73 +514,73 @@ const TYPES={
 };
 /* 선택지: [문장, {I,P,C}, 스타일, 근거] — 합계는 모두 3점 */
 const Q=[
- {s:'데이트 끝나고 헤어지려는데 비가 쏟아져요. 우산은 내 거 하나뿐이에요.',o:[
-  ['같이 쓰고 애인 집 앞까지 데려다주며, 못다 한 얘기를 마저 한다',{I:2,C:1},'St',''],
-  ['"비 그칠 때까지만" 하고 근처 카페에 들어가 데이트를 조금 더 한다',{P:2,I:1},'Er',''],
-  ['내 우산은 애인 쓰라고 주고, 나는 편의점에서 하나 사서 쓴다',{C:2,I:1},'Ag',''],
-  ['택시를 불러 애인 먼저 태워 보내고, 도착했다는 연락을 받는다',{I:2,C:1},'Pr','']],
-  p:'비 오는 날 서로 진짜 받고 싶은 게 데려다주기인지, 택시인지, 카페에서 조금 더 있다 가기인지 말해보기.'},
- {s:'만난 지 100일. 뭘 준비할까요?',o:[
-  ['그동안 있었던 일을 담아 손편지를 쓴다',{I:2,P:1},'St',''],
-  ['처음 만난 장소에서 깜짝 이벤트를 한다',{P:2,I:1},'Er',''],
-  ['100일 기념으로 커플링을 맞춘다',{C:2,P:1},'Pr',''],
-  ['거창한 이벤트 없이, 하루 종일 둘이 같이 있는다',{P:2,I:1},'Ma','']],
-  p:'기념일에 가장 기억에 남았던 순간을 하나씩 말해보기.'},
- {s:'애인이 회사에서 속상한 일을 겪었대요.',o:[
-  ['끝까지 들어주고 "그랬구나, 많이 속상했겠다" 공감해준다',{I:3},'St',''],
-  ['퇴근 시간에 맞춰 찾아가서, 맛있는 거 먹으며 기분을 풀어준다',{P:2,I:1},'Er',''],
-  ['"누가 그랬어?" 하며 같이 화내주고, 애인 편을 들어준다',{C:2,I:1},'Ag',''],
+ {s:'둘이 밖에 있는데 갑자기 비가 쏟아져요. 우산은 하나뿐이에요.',o:[
+  ['같이 쓰고 어깨 좀 젖는 건 신경 안 쓰고, 수다 떨면서 걷는다',{I:2,C:1},'St',''],
+  ['"그칠 때까지만" 하고 근처 카페에 들어가 생각지 못한 데이트를 한다',{P:2,I:1},'Er',''],
+  ['우산을 상대 쪽으로 기울여 씌워주고, 내 어깨는 젖어도 괜찮다',{C:2,I:1},'Ag',''],
+  ['날씨 앱을 확인하고, 택시를 부르거나 덜 젖는 길을 찾는다',{I:2,C:1},'Pr','']],
+  p:'비 오는 날 서로 제일 바라는 게 뭔지 말해보기. 같이 젖기, 카페로 피하기, 택시 타기 중에서요.'},
+ {s:'둘만의 기념일이 다가와요. 100일이든, 몇 주년이든, 결혼기념일이든요.',o:[
+  ['그동안 있었던 일을 떠올리며 편지나 긴 메시지를 쓴다',{I:2,P:1},'St',''],
+  ['평소엔 잘 안 가는 특별한 곳을 미리 예약해 둔다',{P:2,I:1},'Er',''],
+  ['오래 같이 쓸 물건이나 다음 여행처럼, 둘의 것을 하나 마련한다',{C:2,P:1},'Pr',''],
+  ['거창한 건 없이, 둘이 좋아하는 음식 먹으면서 편하게 보낸다',{I:2,P:1},'St','']],
+  p:'지금까지 보낸 기념일 중 가장 기억에 남는 하루를 하나씩 말해보기.'},
+ {s:'상대가 일 때문에 속상한 일을 겪었대요.',o:[
+  ['끝까지 들어주고 "그랬구나, 많이 속상했겠다" 하고 공감해준다',{I:3},'St',''],
+  ['"오늘은 맛있는 거 먹자!" 하고 좋아하는 메뉴로 기분을 풀어준다',{P:2,I:1},'Er',''],
+  ['"누가 그랬어?" 하며 같이 화내주고, 무조건 상대 편을 들어준다',{C:2,I:1},'Ag',''],
   ['상황을 같이 정리해보고, 다음엔 어떻게 할지 방법을 찾는다',{C:2,I:1},'Pr','']],
   p:'힘들 때 듣고 싶은 말과 실제로 들은 말이 같았는지 얘기해보기.'},
  {s:'같이 떡볶이를 먹는데, 떡 몇 개랑 마지막 어묵 한 조각이 남았어요.',o:[
-  ['말없이 어묵을 애인 앞접시에 놓아준다',{C:2,I:1},'Ag',''],
-  ['"가위바위보! 진 사람이 먹여주기" 하고 장난친다',{P:2,I:1},'Er',''],
-  ['애인이 어묵보다 떡을 좋아하는 걸 아니까, 어묵은 내가 먹고 떡을 애인 쪽으로 밀어준다',{I:2,C:1},'St',''],
+  ['말없이 어묵을 상대 앞접시에 놓아준다',{C:2,I:1},'Ag',''],
+  ['"가위바위보로 정하자!" 하고 장난을 건다',{P:2,I:1},'Er',''],
+  ['상대가 어묵보다 떡을 좋아하는 걸 아니까, 어묵은 내가 먹고 떡을 밀어준다',{I:2,C:1},'St',''],
   ['어묵을 반으로 잘라서 사이좋게 나눠 먹는다',{I:2,C:1},'Pr','']],
   p:'서로의 진짜 최애 메뉴를 동시에 외쳐보기.'},
- {s:'애인이 친구들이랑 밤늦게까지 놀고 있어요.',o:[
-  ['"재밌게 놀아! 집 들어가면 연락 줘" 하고 믿고 기다린다',{C:2,I:1},'Pr',''],
-  ['끝날 시간에 맞춰 데리러 간다',{I:2,C:1},'Ag',''],
-  ['"보고 싶다"며 내 셀카를 한 장 보낸다',{P:2,I:1},'Er',''],
+ {s:'상대가 친구들이랑 늦게까지 놀고 있어요.',o:[
+  ['"재밌게 놀아!" 하고, 나는 나대로 내 시간을 보낸다',{C:2,I:1},'Pr',''],
+  ['늦은 시간이라, 택시 탔는지 잘 들어가고 있는지 확인한다',{I:2,C:1},'Ag',''],
+  ['"재밌어? 나도 보고 싶다" 하고 내 사진을 한 장 보낸다',{P:2,I:1},'Er',''],
   ['괜히 신경 쓰여서 "언제 끝나?" 하고 몇 번 묻는다',{P:2,C:1},'Ma','']],
   p:'친구 만날 때 연락은 어느 정도가 서로 편한지 정해보기.'},
  {s:'둘 다 바쁜 한 주, 겨우 하루 저녁이 비었어요.',o:[
-  ['집에서 같이 밥 해 먹으면서 밀린 얘기를 한다',{I:2,C:1},'St',''],
-  ['예쁘게 차려입고 분위기 좋은 곳에서 데이트한다',{P:3},'Er',''],
-  ['각자 밀린 일을 들고 카페에서 만나, 나란히 앉아 할 일을 한다',{C:2,I:1},'Pr',''],
-  ['내가 애인 동네로 가서 저녁만 같이 먹고, 일찍 들어가 쉬게 한다',{C:2,I:1},'Ag','']],
-  p:'바쁠 때 서로에게 가장 힘이 되는 데이트가 뭔지 말해보기.'},
- {s:'애인이 "나 요즘 살찐 것 같아?" 하고 물어요.',o:[
+  ['집에서 밥 해 먹거나 배달시켜 놓고, 밀린 얘기를 한다',{I:2,C:1},'St',''],
+  ['예쁘게 차려입고 분위기 좋은 곳에 간다',{P:3},'Er',''],
+  ['각자 밀린 일을 하면서, 같은 공간에 나란히 있는다',{C:2,I:1},'Pr',''],
+  ['상대가 제일 하고 싶은 걸로 하자고 하고, 나는 맞춰준다',{C:2,I:1},'Ag','']],
+  p:'바쁠 때 서로에게 가장 힘이 되는 저녁이 뭔지 말해보기.'},
+ {s:'상대가 "나 요즘 좀 별로인 것 같아" 하고 자신 없어 해요.',o:[
   ['왜 그렇게 느꼈는지 먼저 물어보고, 얘기를 들어준다',{I:2,C:1},'St',''],
-  ['"무슨 소리야" 하고 볼을 콕 찌르며 귀엽다고 한다',{P:2,C:1},'Er',''],
-  ['"어떻게 변해도 난 계속 너 좋아할 거야"',{C:2,P:1},'Ag',''],
-  ['"그럼 우리 저녁 먹고 같이 산책할까?" 하고 제안한다',{I:2,C:1},'Pr','']],
-  p:'이 질문에 듣고 싶은 정답이 있는지 솔직하게 말해보기.'},
- {s:'데이트하다가 말다툼을 했어요. 둘 다 조금씩 잘못했어요.',o:[
-  ['근처 카페에 들어가 앉아서, 서로 뭐가 서운했는지 차분히 얘기한다',{I:2,C:1},'St',''],
-  ['"그만 싸우자" 하고 먼저 꼭 안아준다',{P:2,I:1},'Er',''],
+  ['"무슨 소리야, 내 눈엔 지금이 제일 좋은데" 하고 장난스럽게 띄워준다',{P:2,C:1},'Er',''],
+  ['"어떤 모습이어도 난 네 편이야" 하고 말해준다',{C:2,P:1},'Ag',''],
+  ['"그럼 요즘 같이 운동이나 산책 해볼까?" 하고 같이 할 걸 제안한다',{I:2,C:1},'Pr','']],
+  p:'자신 없을 때 듣고 싶은 말이 뭔지 서로 솔직하게 말해보기.'},
+ {s:'사소한 일로 말다툼을 했어요. 둘 다 조금씩 잘못했어요.',o:[
+  ['마주 앉아서, 서로 뭐가 서운했는지 차분히 얘기한다',{I:2,C:1},'St',''],
+  ['"그만하자" 하고 장난을 걸거나 안아주면서 자연스럽게 푼다',{P:2,I:1},'Er',''],
   ['내 잘못부터 먼저 사과한다',{C:2,I:1},'Ag',''],
-  ['일단 헤어졌는데 계속 마음이 쓰여서, 집에 가자마자 먼저 연락한다',{P:2,C:1},'Ma','']],
+  ['잠깐 각자 시간을 갖기로 했는데, 계속 마음이 쓰여서 먼저 말을 건다',{P:2,C:1},'Ma','']],
   p:'싸운 뒤 마음이 풀리는 방법이 서로 같은지 얘기해보기.'},
- {s:'애인이 10년 뒤 얘기를 꺼냈어요.',o:[
-  ['"그때 너는 뭐 하고 있고 싶어?" 하고 애인의 꿈부터 물어본다',{I:2,C:1},'St',''],
-  ['"10년 뒤에도 지금처럼 설렐 것 같은데?" 하고 웃는다',{P:2,C:1},'Er',''],
-  ['살 동네, 모을 돈까지 같이 현실적으로 얘기해본다',{C:2,I:1},'Pr',''],
+ {s:'상대가 10년 뒤 얘기를 꺼냈어요.',o:[
+  ['"그때 너는 뭐 하고 있고 싶어?" 하고 상대의 꿈부터 물어본다',{I:2,C:1},'St',''],
+  ['"10년 뒤에도 지금처럼 투닥거리면서 재밌게 살 것 같은데?" 하고 웃는다',{P:2,C:1},'Er',''],
+  ['살 곳, 모을 돈, 일까지 같이 현실적으로 얘기해본다',{C:2,I:1},'Pr',''],
   ['"뭘 하든 네가 하고 싶은 거 해, 내가 옆에서 도울게"',{C:2,I:1},'Ag','']],
   p:'10년 뒤 우리 모습, 각자 한 장면씩 그려 말해보기.'},
- {s:'애인 생일 선물을 고르는 중이에요.',o:[
+ {s:'상대 생일 선물을 고르는 중이에요.',o:[
   ['예전에 지나가듯 말했던 작은 물건을 기억해 뒀다가 산다',{I:2,C:1},'St',''],
-  ['1박 2일 깜짝 여행을 준비한다',{P:2,I:1},'Er',''],
+  ['짧은 여행이나 특별한 하루를 깜짝으로 준비한다',{P:2,I:1},'Er',''],
   ['예산을 조금 넘더라도 오래 쓸 좋은 물건을 산다',{C:2,I:1},'Ag',''],
-  ['그동안 찍은 사진으로 우리만의 앨범을 만든다',{I:2,P:1},'St','']],
+  ['갖고 싶은 걸 대놓고 물어보고, 딱 그걸 선물한다',{C:2,I:1},'Pr','']],
   p:'지금까지 받은 선물 중 최고를 서로 맞혀보기.'},
- {s:'애인이 오늘 많이 바쁜지, 하루 종일 답장이 거의 없어요.',o:[
-  ['저녁에 전화해서 "오늘 많이 바빴어?" 하고 하루 얘기를 듣는다',{I:2,C:1},'St',''],
+ {s:'상대가 오늘 많이 바쁜지, 하루 종일 연락이 거의 없어요.',o:[
+  ['저녁에 "오늘 많이 바빴어?" 하고 하루 얘기를 들어준다',{I:2,C:1},'St',''],
   ['"바쁜 와중에도 네 생각 났어" 하고 메시지 하나 남겨 둔다',{P:2,I:1},'Er',''],
   ['바쁜 날도 있지, 나도 내 할 일 하면서 연락 올 때까지 기다린다',{C:2,I:1},'Pr',''],
   ['답장 왔나 싶어서 자꾸 폰을 확인하게 된다',{P:2,C:1},'Ma','']],
   p:'연락이 뜸한 날 각자 어떤 기분이 드는지 솔직하게 말해보기.'},
- {s:'애인에게 딱 한 마디만 할 수 있다면?',o:[
+ {s:'상대에게 딱 한 마디만 할 수 있다면?',o:[
   ['"너랑 있으면 제일 편해"',{I:3},'St',''],
   ['"아직도 너 보면 설레"',{P:3},'Er',''],
   ['"앞으로도 계속 옆에 있을게"',{C:3},'Pr',''],
@@ -704,7 +706,7 @@ if(S.v!==2)S={...fresh};
 try{if(S.view==='result'&&!sessionStorage.getItem('yc-in'))S={...fresh};sessionStorage.setItem('yc-in','1')}catch(e){}
 const save=()=>ls.set('love-state2',S);
 const today=()=>{const t=new Date();return {y:t.getFullYear(),m:t.getMonth()+1,d:t.getDate()}};
-const caseNo=()=>{const t=today();return `${t.y}사랑${String(t.m).padStart(2,'0')}${String(t.d).padStart(2,'0')}`};
+const caseNo=(t=today())=>{return `${t.y}사랑${String(t.m).padStart(2,'0')}${String(t.d).padStart(2,'0')}`};
 const formHead=(t,no)=>`<div class="form-head"><div>${gavelIcon}</div><div class="t">${t}</div><div class="no">${no}</div></div>`;
 
 function encode(name,a,p,acc){const v=a.map((x,i)=>x*4+p[i]);const chk=v.reduce((s,x,i)=>s+x*(i+1),0)%16;return name+':2'+(acc??2)+v.map(x=>AL[x]).join('')+AL[chk]}
@@ -723,7 +725,7 @@ const balance=r=>(r.I*r.P+r.P*r.C+r.C*r.I)/(T*T/3);
 const lovemap=(myPred,theirAns)=>myPred.filter((x,i)=>x===theirAns[i]).length;
 
 function tiltBeam(){const bm=document.querySelector('.scalebox #beam');if(!bm||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const els=[bm,...bm.querySelectorAll(':scope>g>g[style]')],to=els.map(e=>e.style.transform);els.forEach(e=>{e.style.transition='none';e.style.transform='rotate(0deg)'});bm.getBoundingClientRect();setTimeout(()=>els.forEach((e,i)=>{e.style.transition='transform 1.6s cubic-bezier(.45,0,.2,1.25)';e.style.transform=to[i]}),900)}
-function render(){clearInterval(roomTimer);const V={intro,play,done,result};if(!V[S.view])S.view=S.partner?'result':'intro';save();V[S.view]();window.scrollTo(0,0);tiltBeam()}
+function render(){clearInterval(roomTimer);if(location.hash.startsWith('#r=')&&S.view!=='result')try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}const V={intro,play,done,result};if(!V[S.view])S.view=S.partner?'result':'intro';save();V[S.view]();window.scrollTo(0,0);tiltBeam()}
 $('#home').onclick=()=>{if(location.hash)history.replaceState(null,'',location.pathname+location.search);S.view='intro';render()};
 
 /* ---------- 입장 화면: 조각 몰딩 월넛 양개문 ---------- */
@@ -869,7 +871,7 @@ function intro(){
   <form id="f">
    <div class="ftable">
     <div class="k">원고 <span class="lbl a">나</span></div><div class="v"><input id="me" maxlength="12" required placeholder="내 이름" value="${esc(S.me)}" aria-label="원고 이름"></div>
-    <div class="k">피고 <span class="lbl b">너</span></div><div class="v"><input id="you" maxlength="12" required placeholder="애인 이름" value="${esc(S.you)}" aria-label="피고 이름"></div>
+    <div class="k">피고 <span class="lbl b">너</span></div><div class="v"><input id="you" maxlength="12" required placeholder="상대 이름" value="${esc(S.you)}" aria-label="피고 이름"></div>
     <div class="k">청구 취지</div><div class="v"><span class="claim">누가 더 사랑하는지<br>확실하게 가려주세요.</span></div>
    </div>
    <div class="row" style="margin-top:20px"><button class="btn" style="flex:1">접수하기</button>${S.a.length===N?'<button type="button" class="btn ghost" id="back">내 판결 보기</button>':''}</div>
@@ -1178,9 +1180,29 @@ async function statsView(){
  </div>`;
 }
 
-function result(){
- if(S.pending&&!S.partner){S.partner=decode(S.pending);S.pending=null;save()}
- let A={name:S.me,a:S.a,p:S.p,acc:S.acc},B=S.partner;
+/* ---------- 판결 링크: 결과를 주소(#r=) 안에만 담아 언제든 다시 열기. 서버 저장 없음 ---------- */
+const QSET=1;
+const lkEnc=c=>encodeURIComponent(c).replace(/\./g,'%2E');
+const SITE=/github\.io$/.test(location.hostname)?location.origin+location.pathname:'https://yongdutable.github.io/love-court/';
+function verdictLink(A,B,t){return SITE+'#r='+QSET+'.'+String(t.y%100).padStart(2,'0')+String(t.m).padStart(2,'0')+String(t.d).padStart(2,'0')+'.'+lkEnc(encode(A.name,A.a,A.p,A.acc))+'.'+lkEnc(encode(B.name,B.a,B.p,B.acc))}
+function readLink(){
+ const m=location.hash.match(/^#r=(\d+)\.(\d\d)(\d\d)(\d\d)\.([^.]+)\.([^.]+)$/);if(!m)return null;
+ if(+m[1]!==QSET)return {old:1};
+ let A=null,B=null;try{A=decode(decodeURIComponent(m[5]));B=decode(decodeURIComponent(m[6]))}catch(e){}
+ if(!A||!B)return {bad:1};
+ return {A,B,t:{y:2000+ +m[2],m:+m[3],d:+m[4]}};
+}
+function linkView(){
+ const L=readLink();
+ if(L&&L.A)return result(L);
+ app.innerHTML=`<div class="col"><div class="doc">${formHead('판결 링크','열람')}<p>${L&&L.old?'질문이 바뀌기 전에 만든 판결 링크라서 열 수 없어요.':'판결 링크가 잘렸거나 잘못 복사된 것 같아요. 링크 전체를 다시 복사해서 열어주세요.'}</p><div class="row"><button class="btn" id="lkHome">처음 화면으로</button></div></div></div>`;
+ $('#lkHome').onclick=()=>{history.replaceState(null,'',location.pathname+location.search);render()};
+ window.scrollTo(0,0);
+}
+function result(LK){
+ if(LK&&!LK.A)LK=null;
+ if(!LK&&S.pending&&!S.partner){S.partner=decode(S.pending);S.pending=null;save()}
+ let A=LK?LK.A:{name:S.me,a:S.a,p:S.p,acc:S.acc},B=LK?LK.B:S.partner;
  /* 두 사람 기기에서 같은 순서로 보이도록 정렬 */
  if((B.name+'|'+String(B.a))<(A.name+'|'+String(A.a)))[A,B]=[B,A];
  if(!B){S.view='done';return render()}
@@ -1191,7 +1213,8 @@ function result(){
  const d=Math.abs(sA-sB),tie=d<.05,winA=sA>sB,W=winA?A:B,L=winA?B:A;
  const pct=tie?0:d/Math.min(sA,sB)*100;
  const tilt=tie?0:Math.max(-14,Math.min(14,(sA-sB)*.8));
- const td=today(),dateK=`${td.y}. ${td.m}. ${td.d}.`;
+ const td=LK?LK.t:today(),dateK=`${td.y}. ${td.m}. ${td.d}.`,cno=caseNo(td),link=verdictLink(A,B,td);
+ if(!LK)try{history.replaceState(null,'',location.pathname+location.search+link.slice(link.indexOf('#')))}catch(e){}
  const talks=Q.map((q,i)=>({q,i,same:A.a[i]===B.a[i],mA:A.p[i]!==B.a[i],mB:B.p[i]!==A.a[i]})).sort((x,y)=>(y.mA+y.mB+!y.same)-(x.mA+x.mB+!x.same));
  const hot=talks.filter(x=>!x.same||x.mA||x.mB),calm=talks.filter(x=>x.same&&!x.mA&&!x.mB);
  const issueLi=x=>`<li><details><summary><div class="q">${esc(x.q.s)}</div><span class="st ${x.same?'same':'diff'}">${x.same?'같은 답':'답이 달라요'}</span><span class="chev" aria-hidden="true"></span></summary>
@@ -1199,14 +1222,14 @@ function result(){
   <p class="p">${esc(x.q.p)}</p></div></details></li>`;
  const kA=typeKey(rA),kB=typeKey(rB),rr=rareInfo(kA,kB),mA=perKey(A.a),mB=perKey(B.a);
  const same=Q.filter((_,i)=>A.a[i]===B.a[i]).length;
- sendStats(A,B,{kA,kB,cA,cB,sA,sB});
- app.innerHTML=`
+ if(!LK)sendStats(A,B,{kA,kB,cA,cB,sA,sB});
+ app.innerHTML=`${LK?`<p class="lkbar">저장된 판결 링크로 열었어요 · ${dateK} 선고</p>`:''}
  <div class="ruling">
   <div class="doc scalebox fx" style="padding:12px"><p class="sk">사랑의 무게를 달아봤어요</p>${scaleSVG(A.name,B.name,tilt,mA,mB,A.acc,B.acc,{winA,tie})}<p class="wv ${tie?'':(winA?'a':'b')}">${tie?'두 사람 마음의 무게가 <em>똑같아요!</em>':`<b>${esc(W.name)}</b>의 마음이 <em>${pct.toFixed(1)}% 더 무거워요!</em>`}</p></div>
   <div class="doc">
-   <div class="emb"><span class="no">사건 제${caseNo().slice(-4)}호</span>${plq('용두법원',18)}<span class="no">${dateK}</span></div>
+   <div class="emb"><span class="no">사건 제${cno.slice(-4)}호</span>${plq('용두법원',18)}<span class="no">${dateK}</span></div>
    <h1 class="jt">사랑 판결문</h1>
-   <dl class="meta"><dt>사건</dt><dd>${caseNo()} 내가 더 사랑해 청구 소송</dd><dt>당사자</dt><dd>${esc(A.name)} · ${esc(B.name)}</dd><dt>유형</dt><dd><b class="nm a">${PER[mA].n}</b> · <b class="nm b">${PER[mB].n}</b></dd><dt>선고</dt><dd>${dateK}</dd></dl>
+   <dl class="meta"><dt>사건</dt><dd>${cno} 내가 더 사랑해 청구 소송</dd><dt>당사자</dt><dd>${esc(A.name)} · ${esc(B.name)}</dd><dt>유형</dt><dd><b class="nm a">${PER[mA].n}</b> · <b class="nm b">${PER[mB].n}</b></dd><dt>선고</dt><dd>${dateK}</dd></dl>
    <div class="sec">주문</div>
    <ol class="order">${tie?`<li>두 사람은 <em>똑같이 사랑함</em>을 확인한다.</li><li>이 판결에 대한 항소는 기각한다.</li>`
     :`<li>${J(W.name,'이','가')} ${esc(L.name)}보다 <em>${pct.toFixed(1)}% 더 사랑함</em>을 확인한다.</li><li>이 판결의 오차범위는 ±100%로 한다.</li>`}
@@ -1216,12 +1239,14 @@ function result(){
     <tr><td>사랑의 균형 (40점)</td><td>${xA.t.toFixed(1)}점</td><td>${xB.t.toFixed(1)}점</td></tr>
     <tr><td><b>사랑 점수 (100점)</b></td><td><b>${sA.toFixed(1)}점</b></td><td><b>${sB.toFixed(1)}점</b></td></tr></tbody></table></div><p class="fine">납부 방법 · 평생 무이자 할부</p></details>
    <div class="sign"><span class="judge">${charSVG('J')}</span><span>재판장 봉이 <i class="sig">봉이</i></span><span class="seal stampin">${sealSVG()}</span></div>
-   <div class="row" style="justify-content:flex-end"><button class="btn sm" id="redo">재심 청구</button></div>
+   <div class="row" style="justify-content:flex-end"><button class="btn sm" id="redo">${LK?'우리도 재판 받아보기':'재심 청구'}</button></div>
   </div>
  </div>
  <div class="sharetop"><div id="storyBox" class="thumb"><p class="muted" style="font-size:12px">판결문을 쓰는 중이에요...</p></div>
  <div><b class="st">판결문이 나왔어요!</b><p>인스타 스토리 크기 이미지예요. 저장해서 자랑해보세요.</p>
  <div class="row"><button class="btn" id="saveImg" hidden>판결문 이미지 저장</button></div><p class="note" id="smsg">이미지를 길게 눌러 저장할 수도 있어요.</p></div></div>
+ <div class="linkbox"><b class="st">판결 링크</b><p>이 링크를 열면 언제든 이 판결을 처음부터 끝까지 그대로 다시 볼 수 있어요. 기한 없이 계속 열려요.</p>
+ <div class="row"><button class="btn sm" id="saveLink">판결 링크 저장하기</button></div><p class="note" id="lmsg">판결은 링크 안에만 담기고 어디에도 따로 저장되지 않아요. 링크에 두 사람 이름이 들어 있으니 보여주고 싶은 사람에게만 보내주세요.</p></div>
  <section><div class="sh"><span class="n">제1장</span><h2>사랑 유형 감정서</h2></div><div class="grid2">${typeCard(A.name,A.a,'',A.acc,'')}${typeCard(B.name,B.a,'b',B.acc,'')}</div>
  <p class="rare">${rr.html}<br><span class="note">이 판결은 이름 없이 익명 통계로만 모여요.</span></p></section>
  <section><div class="sh"><span class="n">제2장</span><h2>사랑 모양 비교</h2></div><div class="doc"><div class="tri">${triSVG([{r:rA,c:'var(--a)'},{r:rB,c:'var(--b)'}])}
@@ -1237,9 +1262,12 @@ function result(){
  <ol class="terms">${tipsFor(rA,rB,cA,cB,A,B).map(t=>`<li><h3>${t.h}</h3><p>${t.b}</p></li>`).join('')}</ol></div></section>
  <details class="more gal"><summary>사랑 캐릭터 도감 보기 (15명)</summary><p class="note" style="margin:10px 0 0">가장 큰 사랑 3가지 × 사랑하는 방식 5가지 = 15명이에요. 두 사람의 캐릭터는 분홍색으로 표시돼 있어요.</p>${['I','P','C'].map(c=>`<h4 class="dexh">${COMPX[c].n}이 가장 큰 사랑 <span>${COMPX[c].d}</span></h4><div class="dex">${Object.keys(STY).map(st=>{const k=c+'-'+st,p=PER[k];return `<figure class="${k===mA||k===mB?'me':''}">${charSVG(k)}<figcaption><b>${p.n}</b><span>${STY[st].k}</span><p>${p.tag}</p></figcaption></figure>`}).join('')}</div>`).join('')}</details>
 `;
- $('#redo').onclick=()=>{S={...fresh,me:S.me,you:S.you,acc:S.acc};render()};
+ $('#redo').onclick=()=>{history.replaceState(null,'',location.pathname+location.search);S=LK?{...fresh}:{...fresh,me:S.me,you:S.you,acc:S.acc};render()};
+ $('#saveLink').onclick=async()=>{const m=$('#lmsg');
+  if(navigator.share){try{await navigator.share({title:'용두법원 사랑 판결문',text:`${A.name} · ${B.name}의 사랑 판결문`,url:link});m.textContent='공유 창을 열었어요. "복사"나 메모, 카톡 나에게 보내기로 저장해두세요.';return}catch(e){if(e&&e.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(link);m.textContent='링크를 복사했어요. 메모나 카톡 나에게 보내기에 붙여넣어 저장해두세요.'}catch(e){m.innerHTML='아래 링크를 길게 눌러 복사해주세요.<br><span style="word-break:break-all">'+esc(link)+'</span>'}};
  storyBlob=null;
- drawStory({no:'제'+caseNo().slice(-4)+'호',case:`사건 ${caseNo()} 내가 더 사랑해 청구 소송`,kA:mA,kB:mB,xA:A.acc??2,xB:B.acc??2,nA:A.name,nB:B.name,tA:`${PER[mA].n} · ${STY[topStyle(A.a)].k}`,tB:`${PER[mB].n} · ${STY[topStyle(B.a)].k}`,
+ drawStory({no:'제'+cno.slice(-4)+'호',case:`사건 ${cno} 내가 더 사랑해 청구 소송`,kA:mA,kB:mB,xA:A.acc??2,xB:B.acc??2,nA:A.name,nB:B.name,tA:`${PER[mA].n} · ${STY[topStyle(A.a)].k}`,tB:`${PER[mB].n} · ${STY[topStyle(B.a)].k}`,
   verdict:tie?'두 사람은\n똑같이 사랑함':`${W.name}${jong(W.name)?'이':'가'} ${L.name}보다\n${pct.toFixed(1)}% 더 사랑함`,sub:tie?'을 확인한다. 항소는 기각한다.':'을 확인한다. (오차범위 ±100%)',tilt,order:tie?'두 사람은 서로 꼭 안아주기 1회씩을 즉시 이행하라':`${L.name}${jong(L.name)?'은':'는'} ${W.name}에게 꼭 안아주기 1회를 즉시 이행하라`,lm:`상대 마음 맞히기 · ${A.name} ${cA}개, ${B.name} ${cB}개 (12개 중)`,rare:rr.story,date:dateK}).then(cv=>{
   const box=$('#storyBox');if(!box)return;
   try{const url=cv.toDataURL('image/png');box.innerHTML='';const im=new Image();im.alt='용두법원 사랑 판결문 이미지';im.src=url;box.appendChild(im);
@@ -1252,7 +1280,7 @@ function result(){
  }).catch(()=>{const box=$('#storyBox');if(box)box.innerHTML='<p class="muted">이미지를 만들지 못했어요. 화면을 캡처해 공유해주세요.</p>'});
 }
 
-const route=()=>{location.hash==='#stats'?statsView():render();document.documentElement.classList.add('ready')};
+const route=()=>{location.hash==='#stats'?statsView():location.hash.startsWith('#r=')?(clearInterval(roomTimer),linkView(),tiltBeam()):render();document.documentElement.classList.add('ready')};
 window.addEventListener('hashchange',route);
 prefetchLive();
 roomJoin().finally(route);
