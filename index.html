@@ -80,6 +80,7 @@ b,strong{font-weight:700}
 .ftable .claim{font:var(--qw) 19px/1.45 var(--head);color:var(--burg)}
 input{font:17px var(--sans);width:100%;padding:10px 12px;border:0;border-bottom:2px solid var(--ink);background:transparent;color:var(--ink);border-radius:0}
 input::placeholder{color:#a89a8b}
+.lockf{position:relative;display:block}.lockf input{border-bottom:1px dashed var(--soft);color:var(--soft);padding-right:30px;cursor:default;-webkit-user-select:none;user-select:none}.lockf input:focus{background:transparent}.lockf svg{position:absolute;right:4px;top:50%;width:18px;height:18px;margin-top:-9px;color:var(--soft);pointer-events:none}.lockn{display:block;margin-top:5px;font-size:13px;color:var(--soft)}
 input:focus{outline:none;background:var(--pink2)}
 .btn{font:var(--sw) 19px/1 var(--sub);letter-spacing:.01em;border:1.5px solid var(--ink);border-radius:999px;padding:14px 28px;min-height:54px;background:var(--burg);color:var(--paper);cursor:pointer;box-shadow:3px 3px 0 var(--ink);transition:transform .1s,box-shadow .1s}
 .btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
@@ -920,7 +921,7 @@ function doors(){
 
 /* ---------- 소장 접수 ---------- */
 function intro(){
- const no=caseNo().slice(-4);
+ const no=caseNo().slice(-4),lockYou=!!(S.room&&S.room.slot===2&&S.room.from&&!S.pending);
  app.innerHTML=`<div class="col">
  <div class="hero">
   <p class="kick"><span>사건 제${no}호 · 용두법원</span><span>${today().y}. ${today().m}. ${today().d}.</span></p>
@@ -947,14 +948,14 @@ function intro(){
   <form id="f">
    <div class="ftable">
     <div class="k">원고 <span class="lbl a">나</span></div><div class="v"><input id="me" maxlength="12" required placeholder="내 이름" value="${esc(S.me)}" aria-label="원고 이름"></div>
-    <div class="k">피고 <span class="lbl b">너</span></div><div class="v"><input id="you" maxlength="12" required placeholder="상대 이름" value="${esc(S.you)}" aria-label="피고 이름"></div>
+    <div class="k">피고 <span class="lbl b">너</span></div><div class="v">${lockYou?`<span class="lockf"><input id="you" readonly tabindex="-1" value="${esc(S.room.from)}" aria-label="피고 이름 (바꿀 수 없어요)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><path d="M12 15v2"/></svg></span><span class="lockn">초대한 사람이 적은 이름이라 고정돼요</span>`:`<input id="you" maxlength="12" required placeholder="상대 이름" value="${esc(S.you)}" aria-label="피고 이름">`}</div>
     <div class="k">청구 취지</div><div class="v"><span class="claim">누가 더 사랑하는지<br>확실하게 가려주세요.</span></div>
    </div>
    <div class="row" style="margin-top:20px"><button class="btn" style="flex:1">접수하기</button>${S.a.length===N?'<button type="button" class="btn ghost" id="back">내 판결 보기</button>':''}</div>
    <p class="note" style="margin:12px 0 0">정답은 없어요. 이름은 빼고 결과만 익명 통계로 모여요.</p>
   </form>
  </div></div>`;
- $('#f').onsubmit=e=>{e.preventDefault();const me=$('#me').value.trim().replace(/[:：]/g,''),you=$('#you').value.trim().replace(/[:：]/g,'');if(!me||!you)return;Object.assign(S,{view:'play',me,you,i:0,step:0,a:[],p:[]});render()};
+ $('#f').onsubmit=e=>{e.preventDefault();const me=$('#me').value.trim().replace(/[:：]/g,''),you=lockYou?S.room.from:$('#you').value.trim().replace(/[:：]/g,'');if(!me||!you)return;Object.assign(S,{view:'play',me,you,i:0,step:0,a:[],p:[]});render()};
  const b=$('#back');if(b)b.onclick=()=>{S.view=S.partner?'result':'done';render()};
  doors();
 }
