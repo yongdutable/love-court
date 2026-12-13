@@ -2,7 +2,9 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<style>html,body,button,a,label,input{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}input,select,textarea{font-size:max(16px,1em)}html,body{overflow-x:clip;max-width:100%}#app{overflow-x:clip}</style>
+<script>(function(){var n=function(e){e.preventDefault()};["gesturestart","gesturechange","gestureend"].forEach(function(t){document.addEventListener(t,n,{passive:false})});document.addEventListener("touchmove",function(e){if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false})})();</script>
 <meta name="description" content=""내가 더 사랑해" "아니, 내가 더!" 끝나지 않는 그 다툼, 용두법원이 판결해 드릴게요.">
 <meta property="og:title" content="용두법원 · 내가 더 사랑해">
 <meta property="og:description" content="둘이 따로 진술하고, 판결은 같이 받아요.">
@@ -1122,9 +1124,8 @@ async function drawStory(o){
  g.fillStyle=INK;g.font='60px '+FD;g.fillText(`${o.tA.split(' · ')[0]} × ${o.tB.split(' · ')[0]}`,W/2,1430,840);
  g.fillStyle=SOFT;g.font='30px '+FB;g.fillText(`${o.tA.split(' · ')[1]}  ·  ${o.tB.split(' · ')[1]}`,W/2,1480);
  g.fillStyle='#f3e4e4';g.fillRect(170,1515,W-340,116);
- g.fillStyle=INK;g.font='32px '+FB;g.fillText(o.lm,W/2,1570,700);g.fillStyle=BURG;g.font='28px '+FB;g.fillText(o.rare,W/2,1614,700);
- g.textAlign='left';g.fillStyle=INK;g.font=QW+' 36px '+FH;g.fillText(o.order,170,1690,520);
- g.fillStyle=SOFT;g.font='500 30px '+FN;g.fillText(o.date+'   재판장 봉이',170,1742);
+ g.fillStyle=BURG;g.font='34px '+FB;g.fillText(o.rare,W/2,1585,760);
+ g.textAlign='left';g.fillStyle=SOFT;g.font='500 30px '+FN;g.fillText(o.date+'   재판장 봉이',170,1712);
  const ji=await charImg('J');if(ji)g.drawImage(ji,W-380,1640,84,105);
  g.save();g.translate(W-226,1702);g.rotate(-.16);g.globalAlpha=.88;g.strokeStyle='#9a4256';g.lineWidth=7;g.strokeRect(-62,-62,124,124);g.lineWidth=2.5;g.strokeRect(-50,-50,100,100);g.fillStyle='#9a4256';g.textAlign='center';g.font='40px '+FD;g.fillText('용두',0,-6);g.fillText('법원',0,38);g.restore();
  g.textAlign='center';g.fillStyle=SOFT;g.font='24px '+FB;g.fillText('우리도 판결 받아보기 · yongdutable.github.io/love-court',W/2,1790,700);
@@ -1310,8 +1311,8 @@ function result(LK){
    <dl class="meta"><dt>사건</dt><dd>${cno} 내가 더 사랑해 청구 소송</dd><dt>당사자</dt><dd>${esc(A.name)} · ${esc(B.name)}</dd><dt>유형</dt><dd><b class="nm a">${PER[mA].n}</b> · <b class="nm b">${PER[mB].n}</b></dd><dt>선고</dt><dd>${dateK}</dd></dl>
    <div class="sec">주문</div>
    <ol class="order">${tie?`<li>두 사람은 <em>똑같이 사랑함</em>을 확인한다.</li><li>이 판결에 대한 항소는 기각한다.</li>`
-    :`<li>${J(W.name,'이','가')} ${esc(L.name)}보다 <em>${pct.toFixed(1)}% 더 사랑함</em>을 확인한다.</li><li>이 판결의 오차범위는 ±100%로 한다.</li>`}
-    <li>${tie?'두 사람은 서로 꼭 안아주기 1회씩을':`${J(L.name,'은','는')} ${esc(W.name)}에게 꼭 안아주기 1회를`} 즉시 이행하라.</li><li>소송비용은 두 사람이 평생 나누어 부담한다.</li></ol>
+    :`<li>${J(W.name,'이','가')} ${esc(L.name)}보다 <em>${pct.toFixed(1)}% 더 사랑함</em>을 확인한다.</li>`}
+    <li>소송비용은 두 사람이 평생 나누어 부담한다.</li></ol>
    <details class="why"><summary>점수 자세히 보기</summary>   <div class="scroll"><table class="sum"><thead><tr><th>항목</th><th class="a">${esc(A.name)}</th><th class="b">${esc(B.name)}</th></tr></thead><tbody>
     <tr><td>상대 마음 맞히기<small>${N}문제 · 60점 만점</small></td><td>${xA.m.toFixed(1)}점<small>${cA}개 맞힘</small></td><td>${xB.m.toFixed(1)}점<small>${cB}개 맞힘</small></td></tr>
     <tr><td>사랑의 균형 (40점)</td><td>${xA.t.toFixed(1)}점</td><td>${xB.t.toFixed(1)}점</td></tr>
@@ -1346,7 +1347,7 @@ function result(LK){
   try{await navigator.clipboard.writeText(link);m.textContent='링크를 복사했어요. 메모나 카톡 나에게 보내기에 붙여넣어 저장해두세요.'}catch(e){m.innerHTML='아래 링크를 길게 눌러 복사해주세요.<br><span style="word-break:break-all">'+esc(link)+'</span>'}};
  storyBlob=null;
  drawStory({no:'제'+cno.slice(-4)+'호',case:`사건 ${cno} 내가 더 사랑해 청구 소송`,kA:mA,kB:mB,xA:A.acc??2,xB:B.acc??2,nA:A.name,nB:B.name,tA:`${PER[mA].n} · ${STY[topStyle(A.a)].k}`,tB:`${PER[mB].n} · ${STY[topStyle(B.a)].k}`,
-  verdict:tie?'두 사람은\n똑같이 사랑함':`${W.name}${jong(W.name)?'이':'가'} ${L.name}보다\n${pct.toFixed(1)}% 더 사랑함`,sub:tie?'을 확인한다. 항소는 기각한다.':'을 확인한다. (오차범위 ±100%)',tilt,order:tie?'두 사람은 서로 꼭 안아주기 1회씩을 즉시 이행하라':`${L.name}${jong(L.name)?'은':'는'} ${W.name}에게 꼭 안아주기 1회를 즉시 이행하라`,lm:`상대 마음 맞히기 · ${A.name} ${cA}개, ${B.name} ${cB}개 (12개 중)`,rare:rr.story,date:dateK}).then(cv=>{
+  verdict:tie?'두 사람은\n똑같이 사랑함':`${W.name}${jong(W.name)?'이':'가'} ${L.name}보다\n${pct.toFixed(1)}% 더 사랑함`,sub:tie?'을 확인한다. 항소는 기각한다.':'을 확인한다.',tilt,order:tie?'두 사람은 서로 꼭 안아주기 1회씩을 즉시 이행하라':`${L.name}${jong(L.name)?'은':'는'} ${W.name}에게 꼭 안아주기 1회를 즉시 이행하라`,lm:`상대 마음 맞히기 · ${A.name} ${cA}개, ${B.name} ${cB}개 (12개 중)`,rare:rr.story,date:dateK}).then(cv=>{
   const box=$('#storyBox');if(!box)return;
   try{const url=cv.toDataURL('image/png');box.innerHTML='';const im=new Image();im.alt='용두법원 사랑 판결문 이미지';im.src=url;box.appendChild(im);
    cv.toBlob(b=>{storyBlob=b;const btn=$('#saveImg');if(!btn||!b)return;btn.hidden=false;
