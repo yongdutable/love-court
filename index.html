@@ -3,7 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<style>html,body,button,a,label,input{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}input,select,textarea{font-size:max(16px,1em)}html,body{overflow-x:clip;max-width:100%}#app{overflow-x:clip}</style>
+<style>html,body,button,a,label,input{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}input,select,textarea{font-size:max(16px,1em)}html,body{overflow-x:clip;max-width:100%}#app{overflow-x:clip}
+.ho-t{margin:0 0 16px;font-size:clamp(22px,5.6vw,28px);line-height:1.3}
+.ho{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ho-c{border:1px solid var(--hair);border-radius:8px;padding:16px 14px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;background:rgba(255,255,255,.35)}
+.ho-c .ho-i{width:40px;height:40px;color:var(--ink)}
+.ho-c .ho-i svg{width:100%;height:100%;display:block}
+.ho-c b{font:var(--qw) 18px/1.2 var(--head)}
+.ho-c .btn{width:100%;padding:12px 8px;font-size:16px;min-height:50px;line-height:1.2}
+.ho-x{width:100%;display:flex;flex-direction:column;gap:8px}
+.ho-c p{margin:0}
+.ho-c .note{margin:0;font-size:13px}
+.ho-w{color:var(--soft);font-size:13px;margin:0}
+@media (max-width:520px){.ho{grid-template-columns:1fr}.ho-c{flex-direction:row;flex-wrap:wrap;text-align:left;padding:12px}.ho-c .ho-i{width:32px;height:32px}.ho-c b{flex:1}.ho-c>.ho-x{width:100%}}
+</style>
 <script>(function(){var n=function(e){e.preventDefault()};["gesturestart","gesturechange","gestureend"].forEach(function(t){document.addEventListener(t,n,{passive:false})});document.addEventListener("touchmove",function(e){if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false})})();</script>
 <meta name="description" content=""내가 더 사랑해" "아니, 내가 더!" 끝나지 않는 그 다툼, 용두법원이 판결해 드릴게요.">
 <meta property="og:title" content="용두법원 · 내가 더 사랑해">
@@ -923,7 +936,12 @@ function doors(){
 
 /* ---------- 소장 접수 ---------- */
 function intro(){
- const no=caseNo().slice(-4),lockYou=!!(S.room&&S.room.slot===2&&S.room.from&&!S.pending);
+ const no=caseNo().slice(-4),guest=!!(S.room&&S.room.slot===2&&!S.pending);
+ const lockMe=!!(S.pending&&S.me)||!!(guest&&S.room.to),lockYou=!!(S.pending&&S.you)||!!(guest&&S.room.from);
+ if(guest&&S.room.to)S.me=S.room.to;if(guest&&S.room.from)S.you=S.room.from;
+ const lockI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><path d="M12 15v2"/></svg>';
+ const fld=(id,v,lk,ph,al)=>lk?`<span class="lockf"><input id="${id}" readonly tabindex="-1" value="${esc(v)}" aria-label="${al} (바꿀 수 없어요)">${lockI}</span>`:`<input id="${id}" maxlength="12" required placeholder="${ph}" value="${esc(v)}" aria-label="${al}">`;
+ const setter=S.pending?S.you:(guest?S.room.from:'');
  app.innerHTML=`<div class="col">
  <div class="hero">
   <p class="kick"><span>사건 제${no}호 · 용두법원</span><span>${today().y}. ${today().m}. ${today().d}.</span></p>
@@ -942,22 +960,22 @@ function intro(){
    <li class="last"><span class="si"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 5 V27 M10 27 h12 M6 9 H26"/><path d="M6 9 L2 18 h8 Z M26 9 L22 18 h8 Z"/></svg></span><div><b>3. 판결 선고</b><span>두 사람 답이 모이면 <em>누가 더 사랑하는지</em> 나와요</span></div></li>
   </ol>
  </div>
- <div class="sec-h"><h2>소장 접수</h2><span>이름만 쓰면 시작돼요</span></div>
+ <div class="sec-h"><h2>소장 접수</h2><span>${lockMe&&lockYou?'이름은 이미 정해졌어요':'이름만 쓰면 시작돼요'}</span></div>
  <div class="doc">
   ${formHead('소장','제'+no+'호')}
   ${S.room&&S.room.slot===2&&S.room.from&&!S.pending?`<p class="mine" style="margin:0 0 16px"><b>${esc(S.room.from)}</b>${jong(S.room.from)?'이':'가'} 용두법원에 초대했어요. ${esc(S.room.from)} 몰래 진술해주세요. 둘 다 끝나면 판결이 바로 나와요.</p>`:''}
   ${S.pending?`<p class="mine" style="margin:0 0 16px"><b>${esc(S.you)}</b>의 진술서는 봉인했어요. 이제 <b>${esc(S.me)}</b> 차례예요.</p>`:''}
   <form id="f">
    <div class="ftable">
-    <div class="k">원고 <span class="lbl a">나</span></div><div class="v"><input id="me" maxlength="12" required placeholder="내 이름" value="${esc(S.me)}" aria-label="원고 이름"></div>
-    <div class="k">피고 <span class="lbl b">너</span></div><div class="v">${lockYou?`<span class="lockf"><input id="you" readonly tabindex="-1" value="${esc(S.room.from)}" aria-label="피고 이름 (바꿀 수 없어요)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><path d="M12 15v2"/></svg></span><span class="lockn">초대한 사람이 적은 이름이라 고정돼요</span>`:`<input id="you" maxlength="12" required placeholder="상대 이름" value="${esc(S.you)}" aria-label="피고 이름">`}</div>
+    <div class="k">원고 <span class="lbl a">나</span></div><div class="v">${fld('me',S.me,lockMe,'내 이름','원고 이름')}</div>
+    <div class="k">피고 <span class="lbl b">너</span></div><div class="v">${fld('you',S.you,lockYou,'상대 이름','피고 이름')}${(lockMe||lockYou)&&setter?`<span class="lockn">${J(setter,'이','가')} 정한 이름이라 바꿀 수 없어요</span>`:''}</div>
     <div class="k">청구 취지</div><div class="v"><span class="claim">누가 더 사랑하는지<br>확실하게 가려주세요.</span></div>
    </div>
    <div class="row" style="margin-top:20px"><button class="btn" style="flex:1">접수하기</button>${S.a.length===N?'<button type="button" class="btn ghost" id="back">내 판결 보기</button>':''}</div>
    <p class="note" style="margin:12px 0 0">정답은 없어요. 이름은 빼고 결과만 익명 통계로 모여요.</p>
   </form>
  </div></div>`;
- $('#f').onsubmit=e=>{e.preventDefault();const me=$('#me').value.trim().replace(/[:：]/g,''),you=lockYou?S.room.from:$('#you').value.trim().replace(/[:：]/g,'');if(!me||!you)return;Object.assign(S,{view:'play',me,you,i:0,step:0,a:[],p:[]});render()};
+ $('#f').onsubmit=e=>{e.preventDefault();const me=lockMe?S.me:$('#me').value.trim().replace(/[:：]/g,''),you=lockYou?S.you:$('#you').value.trim().replace(/[:：]/g,'');if(!me||!you)return;Object.assign(S,{view:'play',me,you,i:0,step:0,a:[],p:[]});render()};
  const b=$('#back');if(b)b.onclick=()=>{S.view=S.partner?'result':'done';render()};
  doors();
 }
@@ -993,33 +1011,24 @@ function typeCard(name,a,cls,x,role){
 }
 
 /* ---------- 진술서 제출 ---------- */
+const ICO_LINK='<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 23a6 6 0 0 0 8.5 0l5-5a6 6 0 0 0-8.5-8.5l-2 2"/><path d="M23 17a6 6 0 0 0-8.5 0l-5 5a6 6 0 0 0 8.5 8.5l2-2"/></svg>';
+const ICO_PHONE='<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8" width="13" height="24" rx="2.5"/><path d="M10 28h3"/><path d="M23 16h12m-4-4 4 4-4 4"/><path d="M35 26H23m4-4-4 4 4 4"/></svg>';
 function done(){
  const code=encode(S.me,S.a,S.p,S.acc);
  if(roomOn()&&!S.room){S.room={id:rid(12),slot:1,tok:rid(16)};save()}
+ const guest=!!(S.room&&S.room.slot===2);
  app.innerHTML=`<div class="col">
  <div class="doc">
   <div class="stamp stampin">${sealSVG('제출','완료')}</div>
   ${formHead('진술서 접수증','No.'+caseNo().slice(-4))}
-  <div class="clerk">${charSVG('K')}<div><p class="muted" style="margin:0;font-size:14px">서기 종이가 받아 적었어요</p><h2 style="margin:0">${J(S.me,'의','의')} 진술서가<br>접수됐어요</h2></div></div>
-  ${roomOn()?`<div id="roombox">${roomBox()}</div><div class="cut">링크가 안 되면 코드로</div>`:''}
-  <p class="muted">${roomOn()?'':`아래 코드를 ${esc(S.you)}에게 보내고, ${esc(S.you)}의 코드를 받아 넣으면 판결이 나와요.`}${roomOn()?`코드를 ${esc(S.you)}에게 보내고, ${esc(S.you)}의 코드를 넣어도 판결이 나와요.`:''}</p>
-  <div class="ftable ct" style="margin-top:12px">
-   <div class="k">내 코드</div><div class="v"><div class="code">${esc(code)}</div><div class="row" style="margin-top:8px"><button class="btn sm" id="copy">코드 복사</button><span class="note" id="cmsg">카톡으로 보내주세요</span></div></div>
-   <div class="k">${esc(S.you)}의 코드</div><div class="v"><input id="pc" placeholder="예: 이두근:22ABCD..." autocomplete="off"><p class="err" id="perr" style="margin:6px 0 0"></p></div>
-  </div>
-  <div class="row" style="margin-top:14px;justify-content:flex-end"><button class="btn" id="go">판결 선고 요청</button></div>
-  <div class="cut">한 기기로 하고 있다면</div>
-  <div class="row" style="justify-content:space-between"><span class="muted" style="font-size:14px">폰을 ${esc(S.you)}에게 넘겨주세요. 내 진술은 봉인돼요.</span><button class="btn ghost" id="swap">${esc(S.you)} 진술 시작</button></div>
+  <div class="clerk">${charSVG('K')}<div><h2 class="ho-t" style="margin:0">${J(S.me,'의','의')} 진술 끝!<br>${guest?'판결을 기다려요':`이제 ${esc(S.you)} 차례예요`}</h2></div></div>
+  ${guest?`<div id="roombox">${roomBox()}</div>`:`<div class="ho">
+   <div class="ho-c"><span class="ho-i">${ICO_LINK}</span><b>떨어져 있다면</b><div class="ho-x" id="roombox">${roomBox()}</div></div>
+   <div class="ho-c"><span class="ho-i">${ICO_PHONE}</span><b>같이 있다면</b><div class="ho-x"><button class="btn ghost" id="swap">${esc(S.you)}에게 폰 넘기기</button><p class="note">내 답은 안 보여요</p></div></div>
+  </div>`}
  </div>
- <section><div class="sh"><span class="n">미리보기</span><h2>나의 사랑 유형 감정서</h2></div>${typeCard(S.me,S.a,'',S.acc,'나')}
-  <div class="doc" style="margin-top:14px"><div class="tri">${triSVG([{r:tri(S.a),c:'var(--a)'}])}<div class="legend">${legend(tri(S.a))}</div></div></div></section>
- <p style="margin-top:18px;text-align:center"><button class="btn ghost sm" id="redo">소 취하하고 처음부터</button></p></div>`;
- $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(code);$('#cmsg').textContent='복사했어요'}catch(e){$('#cmsg').textContent='코드를 길게 눌러 복사해주세요'}};
- $('#go').onclick=()=>{const d=decode($('#pc').value);
-  if(!d){$('#perr').textContent=/[:：]1/.test($('#pc').value)?'예전 버전 코드예요. 상대도 새로 진술해야 해요.':'코드가 맞지 않아요. "이름:2"로 시작하는 코드 전체를 넣어주세요.';return}
-  if(d.name===S.me&&d.a.join()===S.a.join()){$('#perr').textContent='내 코드예요. 상대 코드를 넣어주세요.';return}
-  S.partner=d;S.view='result';render()};
- $('#swap').onclick=()=>{S.pending=code;S.room=null;Object.assign(S,{me:S.you,you:S.me,acc:2,i:0,step:0,a:[],p:[],view:'intro',partner:null});render()};
+ <p style="margin-top:14px;text-align:center"><button class="btn ghost sm" id="redo">처음부터 다시</button></p></div>`;
+ const sw=$('#swap');if(sw)sw.onclick=()=>{S.pending=code;S.room=null;Object.assign(S,{me:S.you,you:S.me,acc:2,i:0,step:0,a:[],p:[],view:'intro',partner:null});render()};
  $('#redo').onclick=()=>{S={...fresh,me:S.me,you:S.you,acc:S.acc};render()};
  roomStart(code);
 }
@@ -1171,20 +1180,18 @@ let roomTimer=null;
 const roomOn=()=>statsOn()&&!S.pending&&typeof crypto!=='undefined'&&!!crypto.getRandomValues;
 const rid=n=>{const c='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789';return [...crypto.getRandomValues(new Uint8Array(n))].map(x=>c[x%c.length]).join('')};
 async function rpc(fn,args){const r=await fetch(STATS.url.replace(/\/+$/,'')+'/rest/v1/rpc/'+fn,{method:'POST',headers:statsHead(),body:JSON.stringify(args)});const t=await r.text();if(!r.ok)throw new Error(/slot taken/.test(t)?'taken':'net');return t?JSON.parse(t):null}
-const roomLink=()=>location.origin+location.pathname+'?room='+S.room.id;
+const roomLink=()=>location.origin+location.pathname+'?room='+S.room.id+'&a='+encodeURIComponent(S.me)+'&b='+encodeURIComponent(S.you);
 function roomBox(st){
- if(st==='taken')return `<p class="err" style="margin:0">이 초대 링크는 이미 다른 사람이 썼어요. 아래 코드로 주고받아 주세요.</p>`;
- if(st==='net')return `<p class="muted" style="margin:0">지금은 초대 링크를 쓸 수 없어요. 아래 코드로 주고받아 주세요.</p>`;
- const inv=S.room&&S.room.slot===1;
- return `<div class="ftable"><div class="k">${inv?'초대':'대기'}</div><div class="v">
-  ${inv?`<p style="margin:0 0 8px">이 링크를 ${esc(S.you)}에게 보내면 ${esc(S.you)}도 바로 진술할 수 있어요. 코드 복사는 필요 없어요.</p><div class="row"><button class="btn sm" id="share">초대 링크 보내기</button><span class="note" id="shmsg"></span></div>`:''}
-  <p class="hand" style="margin:${inv?'10px':'0'} 0 0;color:var(--soft);font-size:17px" id="wait">${esc(S.you)}의 진술을 기다리는 중<span class="dots">...</span></p>
-  <p class="note" style="margin:4px 0 0">이 화면을 열어두면 ${esc(S.you)}${jong(S.you)?'이':'가'} 끝내는 순간 판결이 나와요. 나갔다 와도 괜찮아요.</p></div></div>`;
+ const guest=!!(S.room&&S.room.slot===2);
+ if(st==='taken')return `<p class="err" style="margin:0">이 초대 링크는 이미 쓰였어요.${guest?` ${esc(S.you)}에게 새 링크를 받아주세요.`:' 폰 넘기기로 해주세요.'}</p>`;
+ if(st==='net'||!roomOn())return `<p class="muted" style="margin:0;font-size:14px">지금은 링크가 안 돼요.${guest?' 잠시 뒤 다시 열어주세요.':' 폰 넘기기로 해주세요.'}</p>`;
+ if(guest)return `<p class="hand" style="margin:0;color:var(--soft);font-size:17px" id="wait">${esc(S.you)}의 진술과 맞춰보는 중<span class="dots">...</span></p>`;
+ return `<button class="btn" id="share">초대 링크 보내기</button><p class="ho-w" id="shmsg">${esc(S.you)}${jong(S.you)?'이':'가'} 끝내면 여기서 판결이 나와요<span class="dots">...</span></p>`;
 }
 function roomStart(code){
  if(!roomOn())return;
  const me=S.room,other=me.slot===1?'c2':'c1';
- const got=r=>{if(S.view!=='done'||S.room!==me)return;const d=r&&r[other]&&decode(r[other]);if(d&&!(d.name===S.me&&d.a.join()===S.a.join())){clearInterval(roomTimer);S.partner=d;S.view='result';render()}};
+ const got=r=>{if(S.view!=='done'||S.room!==me)return;const d=r&&r[other]&&decode(r[other]);if(d&&!(d.name===S.me&&d.a.join()===S.a.join())){clearInterval(roomTimer);if(S.you)d.name=S.you;S.partner=d;S.view='result';render()}};
  const fail=e=>{clearInterval(roomTimer);const b=$('#roombox');if(b)b.innerHTML=roomBox(e&&e.message==='taken'?'taken':'net')};
  const sh=$('#share');if(sh)sh.onclick=async()=>{const url=roomLink(),text=`${S.me}${jong(S.me)?'이':'가'} 용두법원에 초대했어요. 누가 더 사랑하는지 가려봐요!`;
   if(navigator.share){try{await navigator.share({title:'용두법원 · 내가 더 사랑해',text,url});return}catch(e){if(e&&e.name==='AbortError')return}}
@@ -1193,15 +1200,16 @@ function roomStart(code){
   let n=0;clearInterval(roomTimer);roomTimer=setInterval(()=>{if(document.hidden)return;if(++n>900)return clearInterval(roomTimer);rpc('room_get',{rid:me.id}).then(got).catch(()=>{})},4000);
  }).catch(fail);
 }
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.view==='done'&&S.room&&roomTimer)rpc('room_get',{rid:S.room.id}).then(r=>{const o=S.room.slot===1?'c2':'c1';const d=r&&r[o]&&decode(r[o]);if(d&&S.view==='done'){clearInterval(roomTimer);S.partner=d;S.view='result';render()}}).catch(()=>{})});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.view==='done'&&S.room&&roomTimer)rpc('room_get',{rid:S.room.id}).then(r=>{const o=S.room.slot===1?'c2':'c1';const d=r&&r[o]&&decode(r[o]);if(d&&S.view==='done'){clearInterval(roomTimer);if(S.you)d.name=S.you;S.partner=d;S.view='result';render()}}).catch(()=>{})});
 async function roomJoin(){
- let id=null;try{id=new URLSearchParams(location.search).get('room')}catch(e){}
+ let id=null,qa='',qb='';try{const q=new URLSearchParams(location.search);id=q.get('room');qa=q.get('a')||'';qb=q.get('b')||''}catch(e){}
  if(!id)return;
  try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}
  if(!/^[A-Za-z0-9]{10,24}$/.test(id)||!statsOn()||(S.room&&S.room.id===id))return;
+ const cl=x=>String(x).replace(/[:：]/g,'').trim().slice(0,12);
  let r=null;try{r=await rpc('room_get',{rid:id})}catch(e){}
- const from=r&&r.c1?decode(r.c1):null;
- S={...fresh,room:{id,slot:2,tok:rid(16),from:from?from.name:''},you:from?from.name:''};
+ const d=r&&r.c1?decode(r.c1):null,from=cl(d?d.name:qa),to=cl(qb);
+ S={...fresh,room:{id,slot:2,tok:rid(16),from,to},you:from,me:to};
  save();
 }
 
@@ -1280,7 +1288,7 @@ function linkView(){
 }
 function result(LK){
  if(LK&&!LK.A)LK=null;
- if(!LK&&S.pending&&!S.partner){S.partner=decode(S.pending);S.pending=null;save()}
+ if(!LK&&S.pending&&!S.partner){S.partner=decode(S.pending);if(S.partner&&S.you)S.partner.name=S.you;S.pending=null;save()}
  let A=LK?LK.A:{name:S.me,a:S.a,p:S.p,acc:S.acc},B=LK?LK.B:S.partner;
  /* 두 사람 기기에서 같은 순서로 보이도록 정렬 */
  if((B.name+'|'+String(B.a))<(A.name+'|'+String(A.a)))[A,B]=[B,A];
