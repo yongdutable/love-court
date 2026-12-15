@@ -497,6 +497,17 @@ header .in{max-width:440px}
 .issues details[open] summary{border-bottom:1px dashed var(--line,#d8cbb8)}
 .issues .body{padding:14px 16px 16px}
 .issues .body .p{margin-top:12px}
+/* r18: 쟁점 정리 = 서로 고른 답만, 짧게 (2026-12-15) */
+.issues.ansl{gap:6px}
+.ansl summary{padding:10px 14px;row-gap:6px}
+.ansl summary .q{font-size:15.5px;line-height:1.4}
+.ansl .q::before{content:"Q" counter(q);display:inline;margin:0 6px 0 0;font-size:12px}
+.ansl summary .st{padding:2px 9px;font-size:11.5px}
+.ansl .body{padding:10px 14px 12px}
+.ansl .cmp{gap:5px}
+.ansl .cmp .r{padding:7px 10px;gap:3px}
+.ansl .cmp .wh{font-size:13px;line-height:17px}
+.ansl .cmp .ans{font-size:13.5px}
 
 /* r16: 현판 - 사랑지분 분쟁소송 · 그린 옥수니 · 나무결 · 새긴 글씨 (2026-12-14) */
 @font-face{font-family:"Griun Oksooni";src:url(fonts/Griun_Oksooni-Rg.ttf) format("truetype");font-display:block}
@@ -1134,7 +1145,7 @@ async function drawStory(o){
  const W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');
  const txt=Object.values(o).join('')+'사랑판결문사건주문용두법원내가더사랑해청구소송재판장확인오차범위우리도판결받아보기제호상대마음맞히기개중즉시이행하라꼭안아주기회씩을봉이LOVEISALLCOURT0123456789%.×';
  const RS=getComputedStyle(document.documentElement),FV=k=>RS.getPropertyValue(k).trim(),FD=FV('--disp'),FH=FV('--head'),FB=FV('--sans'),FN=FV('--num'),QW=FV('--qw')||'400';
- try{await Promise.all([document.fonts.load('80px '+FD,txt),document.fonts.load(QW+' 60px '+FH,txt),document.fonts.load('40px '+FB,txt),document.fonts.load('500 30px '+FN,txt)])}catch(e){}
+ try{await Promise.all([document.fonts.load('128px "Griun Oksooni"','사랑 판결문'),document.fonts.load('80px '+FD,txt),document.fonts.load(QW+' 60px '+FH,txt),document.fonts.load('40px '+FB,txt),document.fonts.load('500 30px '+FN,txt)])}catch(e){}
  const INK='#3a2d2a',BURG='#8a4b6d',PINK='#eeaab6',IV='#fffbf5',SOFT='#76675f',BLUE='#5a79a8';
  /* 현판 액자: 월넛 테두리 + 빈티지 핑크 매트 + 아이보리 종이 */
  const wood=new Image();await new Promise(r=>{wood.onload=r;wood.onerror=r;wood.src=woodTex(360,640,23)});
@@ -1144,7 +1155,7 @@ async function drawStory(o){
  g.strokeStyle=INK;g.lineWidth=3;g.strokeRect(108,108,W-216,H-216);g.lineWidth=1.2;g.strokeRect(118,118,W-236,H-236);
  g.textAlign='center';
  g.fillStyle=SOFT;g.font='500 28px '+FN;g.fillText(o.no+'  ·  용두법원  ·  LOVE IS ALL COURT',W/2,190);
- g.fillStyle=INK;g.font='128px '+FD;g.fillText('사랑 판결문',W/2,336);
+ g.fillStyle=INK;g.font='128px "Griun Oksooni", '+FD;g.fillText('사랑 판결문',W/2,336);
  g.fillStyle=SOFT;g.font=QW+' 30px '+FH;g.fillText('사건 · 내가 더 사랑해 청구 소송',W/2,400);
  g.strokeStyle=INK;g.lineWidth=2;g.beginPath();g.moveTo(170,438);g.lineTo(W-170,438);g.moveTo(170,446);g.lineTo(W-170,446);g.stroke();
  const vl=o.verdict.split('\n');g.fillStyle=INK;g.font=QW+' 60px '+FH;g.fillText(vl[0],W/2,530,860);
@@ -1174,11 +1185,9 @@ const scaleImg=(tilt,kA,kB,aA,aB)=>new Promise(res=>{
 
 /* ---------- 판결 선고 ---------- */
 const ANS=(q,k)=>`<div class="ans"><i>${'가나다라'[k]}</i><span>${esc(q.o[k][0])}</span></div>`;
-function cmpBox(q,A,B,aA,aB,gA,gB){
+function ansBox(q,A,B,aA,aB){
  const row=(t,c,k)=>`<div class="r ${c}"><span class="wh">${t}</span>${ANS(q,k)}</div>`;
- const gr=(P,O,c,real,g)=>`<div class="g ${c} ${real===g?'hit':'miss'}"><span class="wh">${J(P.name,'이','가')} 예상한 ${esc(O.name)}의 답</span><span class="gt">${real===g?`<b>맞혔어요 ✓</b> ${J(O.name,'이','가')} 뭘 고를지 정확히 알았어요`:`<b>틀렸어요</b> ${J(O.name,'이','가')} 이걸 고를 줄 알았대요<small><i>${'가나다라'[g]}</i> ${esc(q.o[g][0])}</small>`}</span></div>`;
- return `<div class="cmp"><div class="cl">이 상황, 각자 어떻게 하겠대요?</div>${aA===aB?row('둘 다 똑같이 이걸 골랐어요','ab',aA):row(J(A.name,'은','는')+' 이렇게 하겠대요','a',aA)+row(J(B.name,'은','는')+' 이렇게 하겠대요','b',aB)}
- <div class="cl">상대가 뭘 고를지 맞혔을까?</div>${gr(A,B,'a',aB,gA)}${gr(B,A,'b',aA,gB)}</div>`}
+ return `<div class="cmp">${aA===aB?row('둘 다 같은 답','ab',aA):row(esc(A.name)+'의 답','a',aA)+row(esc(B.name)+'의 답','b',aB)}</div>`}
 function side(q,P,O,cls,mine,guess){const hit=mine===guess;
  return `<div class="side ${cls}"><div class="who">${esc(P.name)}의 답</div>${ANS(q,mine)}
  <div class="guess ${hit?'hit':'miss'}"><div class="gl">${esc(O.name)}의 예상 <b>${hit?'✓ 맞힘':'✗ 빗나감'}</b></div>${hit?'':ANS(q,guess)}</div></div>`}
@@ -1326,11 +1335,9 @@ function result(LK){
  const tilt=tie?0:Math.max(-14,Math.min(14,(sA-sB)*.8));
  const td=LK?LK.t:today(),dateK=`${td.y}. ${td.m}. ${td.d}.`,cno=caseNo(td),link=verdictLink(A,B,td,LK?LK.v:QSET);
  if(!LK)try{history.replaceState(null,'',location.pathname+location.search+link.slice(link.indexOf('#')))}catch(e){}
- const talks=Q.map((q,i)=>({q,i,same:A.a[i]===B.a[i],mA:A.p[i]!==B.a[i],mB:B.p[i]!==A.a[i]})).sort((x,y)=>(y.mA+y.mB+!y.same)-(x.mA+x.mB+!x.same));
- const hot=talks.filter(x=>!x.same||x.mA||x.mB),calm=talks.filter(x=>x.same&&!x.mA&&!x.mB);
+ const talks=Q.map((q,i)=>({q,i,same:A.a[i]===B.a[i]}));
  const issueLi=x=>`<li><details><summary><div class="q">${esc(x.q.s)}</div><span class="st ${x.same?'same':'diff'}">${x.same?'같은 답':'답이 달라요'}</span><span class="chev" aria-hidden="true"></span></summary>
-  <div class="body">${cmpBox(x.q,A,B,A.a[x.i],B.a[x.i],A.p[x.i],B.p[x.i])}
-  <p class="p">${esc(x.q.p)}</p></div></details></li>`;
+  <div class="body">${ansBox(x.q,A,B,A.a[x.i],B.a[x.i])}</div></details></li>`;
  const kA=typeKey(rA),kB=typeKey(rB),rr=rareInfo(kA,kB),mA=perKey(A.a),mB=perKey(B.a);
  const same=Q.filter((_,i)=>A.a[i]===B.a[i]).length;
  if(!LK)sendStats(A,B,{kA,kB,cA,cB,sA,sB});
@@ -1363,9 +1370,8 @@ function result(LK){
  <section><div class="sh"><span class="n">제2장</span><h2>사랑 모양 비교</h2></div><div class="doc"><div class="tri">${triSVG([{r:rA,c:'var(--a)'},{r:rB,c:'var(--b)'}])}
   <div class="legend"><div><span class="sw a"></span><b style="font-weight:600">${esc(A.name)}</b> 친밀감 ${rA.I} · 열정 ${rA.P} · 헌신 ${rA.C}</div><div><span class="sw b"></span><b style="font-weight:600">${esc(B.name)}</b> 친밀감 ${rB.I} · 열정 ${rB.P} · 헌신 ${rB.C}</div>
   <p class="note" style="margin:4px 0 0">${kA===kB?`두 사람 모두 ${TYPES[kA].n}. 같은 모양으로 사랑하고 있어요.`:`${TYPES[kA].n}과 ${TYPES[kB].n}. 사랑하는 방식이 달라서, 서로 못 알아챈 사랑이 숨어 있을 수 있어요.`}</p></div></div></div></section>
- <section><div class="sh"><span class="n">제3장</span><h2>쟁점 정리</h2></div><p class="muted" style="margin-top:-6px">답이 다르거나 예상이 빗나간 쟁점 ${hot.length}건</p>
- ${hot.length?`<ol class="issues">${hot.map(issueLi).join('')}</ol>`:'<div class="doc">12개 진술이 모두 같고 예상도 다 맞혔어요. 본 법정은 두 사람이 사실 한 사람이 아닌지 의심 중이에요.</div>'}
- ${calm.length&&hot.length?`<details class="more"><summary>둘 다 같은 답, 예상도 맞힌 문제 ${calm.length}개 펼쳐보기</summary><ol class="issues" style="counter-reset:q ${hot.length}">${calm.map(issueLi).join('')}</ol></details>`:''}
+ <section><div class="sh"><span class="n">제3장</span><h2>쟁점 정리</h2></div><p class="muted" style="margin-top:-6px">${N}문제 중 같은 답 ${same}개 · 문제를 누르면 서로 고른 답이 보여요</p>
+ <ol class="issues ansl">${talks.map(issueLi).join('')}</ol>
  </section>
  <section><div class="sh"><span class="n">제4장</span><h2>화해 권고</h2></div>
  <div class="doc">
