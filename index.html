@@ -1152,7 +1152,7 @@ async function drawStory(o){
  const W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');
  const txt=Object.values(o).join('')+'사랑판결문사건주문용두법원내가더사랑해청구소송재판장확인오차범위우리도판결받아보기제호상대마음맞히기개중즉시이행하라꼭안아주기회씩을봉이LOVEISALLCOURT0123456789%.×';
  const RS=getComputedStyle(document.documentElement),FV=k=>RS.getPropertyValue(k).trim(),FD=FV('--disp'),FH=FV('--head'),FB=FV('--sans'),FN=FV('--num'),QW=FV('--qw')||'400';
- try{await Promise.all([document.fonts.load('128px "Griun Oksooni"','사랑 판결문'),document.fonts.load('80px '+FD,txt),document.fonts.load(QW+' 60px '+FH,txt),document.fonts.load('40px '+FB,txt),document.fonts.load('500 30px '+FN,txt)])}catch(e){}
+ try{await Promise.all([document.fonts.load('80px '+FD,txt),document.fonts.load(QW+' 60px '+FH,txt),document.fonts.load('40px '+FB,txt),document.fonts.load('500 30px '+FN,txt)])}catch(e){}
  const INK='#3a2d2a',BURG='#8a4b6d',PINK='#eeaab6',IV='#fffbf5',SOFT='#76675f',BLUE='#5a79a8';
  /* 현판 액자: 월넛 테두리 + 빈티지 핑크 매트 + 아이보리 종이 */
  const wood=new Image();await new Promise(r=>{wood.onload=r;wood.onerror=r;wood.src=woodTex(360,640,23)});
@@ -1161,21 +1161,21 @@ async function drawStory(o){
  g.fillStyle=IV;g.fillRect(84,84,W-168,H-168);
  g.strokeStyle=INK;g.lineWidth=3;g.strokeRect(108,108,W-216,H-216);g.lineWidth=1.2;g.strokeRect(118,118,W-236,H-236);
  g.textAlign='center';
- g.fillStyle=SOFT;g.font='500 28px '+FN;g.fillText(o.no+'  ·  용두법원  ·  LOVE IS ALL COURT',W/2,190);
- g.fillStyle=INK;g.font='128px "Griun Oksooni", '+FD;g.fillText('사랑 판결문',W/2,336);
- g.fillStyle=SOFT;g.font=QW+' 30px '+FH;g.fillText('사건 · 내가 더 사랑해 청구 소송',W/2,400);
- g.strokeStyle=INK;g.lineWidth=2;g.beginPath();g.moveTo(170,438);g.lineTo(W-170,438);g.moveTo(170,446);g.lineTo(W-170,446);g.stroke();
- const vl=o.verdict.split('\n');g.fillStyle=INK;g.font=QW+' 60px '+FH;g.fillText(vl[0],W/2,530,860);
- g.fillStyle=BURG;g.font='104px '+FD;g.fillText(vl[1],W/2,650,860);
- g.fillStyle=SOFT;g.font='30px '+FB;g.fillText(o.sub,W/2,705,860);
+ g.fillStyle=SOFT;g.font='500 28px '+FN;g.fillText(o.no+'  ·  용두법원  ·  LOVE IS ALL COURT',W/2,196);
+ g.fillStyle=INK;g.font='84px '+FD;g.fillText('사랑 판결문',W/2,300);
+ g.fillStyle=SOFT;g.font=QW+' 30px '+FH;g.fillText('사건 · 내가 더 사랑해 청구 소송',W/2,356);
+ g.strokeStyle=INK;g.lineWidth=2;g.beginPath();g.moveTo(170,396);g.lineTo(W-170,396);g.moveTo(170,404);g.lineTo(W-170,404);g.stroke();
+ const vl=o.verdict.split('\n');g.fillStyle=INK;g.font=QW+' 60px '+FH;g.fillText(vl[0],W/2,500,860);
+ g.fillStyle=BURG;g.font='104px '+FD;g.fillText(vl[1],W/2,624,860);
+ g.fillStyle=SOFT;g.font='30px '+FB;g.fillText(o.sub,W/2,682,860);
  const sim=await scaleImg(o.tilt,o.kA,o.kB,o.xA,o.xB);
- const sx=140,sy=730,sk=2;if(sim)g.drawImage(sim,sx,sy,400*sk,304*sk);
+ const sk=2.15,sx=(W-400*sk)/2,sy=706;if(sim)g.drawImage(sim,sx,sy,400*sk,304*sk);
  const th=-o.tilt*Math.PI/180;[[70,o.nA,BURG],[330,o.nB,BLUE]].forEach(([x,nm,c])=>{const px=200+(x-200)*Math.cos(th),py=66+(x-200)*Math.sin(th)+134;
   g.font=QW+' 50px '+FH;g.fillStyle=c;g.fillText(nm,sx+px*sk,sy+py*sk,300)});
- g.fillStyle=INK;g.font='60px '+FD;g.fillText(`${o.tA.split(' · ')[0]} × ${o.tB.split(' · ')[0]}`,W/2,1430,840);
- g.fillStyle=SOFT;g.font='30px '+FB;g.fillText(`${o.tA.split(' · ')[1]}  ·  ${o.tB.split(' · ')[1]}`,W/2,1480);
- g.fillStyle='#f3e4e4';g.fillRect(170,1515,W-340,116);
- g.fillStyle=BURG;g.font='34px '+FB;g.fillText(o.rare,W/2,1585,760);
+ g.fillStyle=INK;g.font='60px '+FD;g.fillText(`${o.tA.split(' · ')[0]} × ${o.tB.split(' · ')[0]}`,W/2,1440,840);
+ g.fillStyle=SOFT;g.font='30px '+FB;g.fillText(`${o.tA.split(' · ')[1]}  ·  ${o.tB.split(' · ')[1]}`,W/2,1490);
+ g.fillStyle='#f3e4e4';g.fillRect(170,1522,W-340,110);
+ g.fillStyle=BURG;g.font='34px '+FB;g.fillText(o.rare,W/2,1589,760);
  g.textAlign='left';g.fillStyle=SOFT;g.font='500 30px '+FN;g.fillText(o.date+'   재판장 봉이',170,1712);
  const ji=await charImg('J');if(ji)g.drawImage(ji,W-380,1640,84,105);
  g.save();g.translate(W-226,1702);g.rotate(-.16);g.globalAlpha=.88;g.strokeStyle='#9a4256';g.lineWidth=7;g.strokeRect(-62,-62,124,124);g.lineWidth=2.5;g.strokeRect(-50,-50,100,100);g.fillStyle='#9a4256';g.textAlign='center';g.font='40px '+FD;g.fillText('용두',0,-6);g.fillText('법원',0,38);g.restore();
