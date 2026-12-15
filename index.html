@@ -828,10 +828,12 @@ const jong=n=>{const s=String(n),c=s.charCodeAt(s.length-1);return c>=0xAC00&&c<
 const J=(n,a,b)=>esc(n)+(jong(n)?a:b);
 const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const fresh={v:2,view:'intro',me:'',you:'',acc:2,i:0,step:0,a:[],p:[],pending:null,partner:null,ret:'intro'};
-let S=ls.get('love-state2')||{...fresh};
+/* 진행 상태는 이 탭(접속) 안에서만 유지: 새로고침은 이어지고, 나갔다가 다시 들어오면 항상 빈 첫 화면 */
+const ss={get(k){try{return JSON.parse(sessionStorage.getItem(k))}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+try{localStorage.removeItem('love-state2')}catch(e){}
+let S=ss.get('love-state2')||{...fresh};
 if(S.v!==2)S={...fresh};
-try{if(S.view==='result'&&!sessionStorage.getItem('yc-in'))S={...fresh};sessionStorage.setItem('yc-in','1')}catch(e){}
-const save=()=>ls.set('love-state2',S);
+const save=()=>ss.set('love-state2',S);
 const today=()=>{const t=new Date();return {y:t.getFullYear(),m:t.getMonth()+1,d:t.getDate()}};
 const caseNo=(t=today())=>{return `${t.y}사랑${String(t.m).padStart(2,'0')}${String(t.d).padStart(2,'0')}`};
 const formHead=(t,no)=>`<div class="form-head"><div>${gavelIcon}</div><div class="t">${t}</div><div class="no">${no}</div></div>`;
@@ -975,7 +977,7 @@ function intro(){
  const lockMe=!!(S.pending&&S.me)||!!(guest&&S.room.to),lockYou=!!(S.pending&&S.you)||!!(guest&&S.room.from);
  if(guest&&S.room.to)S.me=S.room.to;if(guest&&S.room.from)S.you=S.room.from;
  const lockI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><path d="M12 15v2"/></svg>';
- const fld=(id,v,lk,ph,al)=>lk?`<span class="lockf"><input id="${id}" readonly tabindex="-1" value="${esc(v)}" aria-label="${al} (바꿀 수 없어요)">${lockI}</span>`:`<input id="${id}" maxlength="12" required placeholder="${ph}" value="${esc(v)}" aria-label="${al}">`;
+ const fld=(id,v,lk,ph,al)=>lk?`<span class="lockf"><input id="${id}" readonly tabindex="-1" value="${esc(v)}" aria-label="${al} (바꿀 수 없어요)">${lockI}</span>`:`<input id="${id}" maxlength="12" required autocomplete="off" autocorrect="off" spellcheck="false" placeholder="${ph}" value="${esc(v)}" aria-label="${al}">`;
  const setter=S.pending?S.you:(guest?S.room.from:'');
  app.innerHTML=`<div class="col">
  <div class="hero">
